@@ -5,7 +5,7 @@ env:
   GO_VERSION: '1.21.5'
 
 on:
-  # Trigger the workflow every time you push to the `main` branch
+  # Trigger the workflow every time you push to the `master` branch
   push:
     branches: ['master']
   # Allows you to run this workflow manually from the Actions tab on GitHub
@@ -59,7 +59,7 @@ jobs:
         # Install Tailwind CLI if package.json exists
         if [ -f "package.json" ]; then
           echo "Installing Tailwind dependencies..."
-          pnpm install --no-frozen-lockfile || npm install
+          pnpm install --frozen-lockfile --force
         fi
 
     - name: Setup Hugo
@@ -68,26 +68,22 @@ jobs:
         hugo-version: ${{ env.HUGO_VERSION }}
         extended: true
 
-      # Cache dependencies (Go modules, node_modules) - stable, rarely changes
+      # Cache Hugo modules; install Node dependencies for the runner's platform.
     - uses: actions/cache@v4
       with:
         path: |
           /tmp/hugo_cache_runner/
-          node_modules/
-          modules/*/node_modules/
-        key: ${{ runner.os }}-hugo-deps-${{ hashFiles('**/go.mod', '**/package-lock.json',
-          '**/pnpm-lock.yaml') }}
+        key: ${{ runner.os }}-hugo-${{ env.HUGO_VERSION }}-deps-${{ hashFiles('go.mod', 'go.sum') }}
         restore-keys: |
-          ${{ runner.os }}-hugo-deps-
+          ${{ runner.os }}-hugo-${{ env.HUGO_VERSION }}-deps-
 
-      # Cache Hugo resources (processed images, CSS) - invalidates only when assets/config change
+      # Keep image caches separate for each Hugo version and source revision.
     - uses: actions/cache@v4
       with:
         path: resources/
-        key: ${{ runner.os }}-hugo-resources-${{ hashFiles('assets/**/*', 'config/**/*',
-          'hugo.yaml', 'package.json') }}
+        key: ${{ runner.os }}-hugo-${{ env.HUGO_VERSION }}-resources-${{ hashFiles('assets/**/*', 'content/**/*', 'layouts/**/*', 'config/**/*', 'go.sum', 'package.json', 'pnpm-lock.yaml') }}
         restore-keys: |
-          ${{ runner.os }}-hugo-resources-
+          ${{ runner.os }}-hugo-${{ env.HUGO_VERSION }}-resources-
 
     - name: Setup Pages
       id: pages
@@ -98,6 +94,8 @@ jobs:
         HUGO_ENVIRONMENT: production
       run: |
         echo "Hugo Cache Dir: $(hugo config | grep cachedir)"
+        hugo --minify --baseURL "${{ steps.pages.outputs.base_url }}/"
+        # Catch regressions when WebP images are read from the previous build's cache.
         hugo --minify --baseURL "${{ steps.pages.outputs.base_url }}/"
 
     - name: Generate Pagefind search index (if applicable)

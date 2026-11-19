@@ -1,5 +1,23 @@
 # [The Academic CV That Gets You Hired](https://github.com/HugoBlox/theme-academic-cv)
 
+## Building this site
+
+Use Hugo Extended **0.153.2** (also pinned in `hugoblox.yaml` and `netlify.toml`)
+and pnpm **10.14.0** (pinned in `package.json`). Hugo 0.153.1 has a
+[WebP image-cache bug fixed in 0.153.2](https://github.com/gohugoio/hugo/releases/tag/v0.153.2).
+
+```sh
+pnpm install --frozen-lockfile --force
+pnpm build
+# Local preview:
+pnpm dev
+```
+
+Install dependencies on the machine that builds the site. The forced install
+recreates `node_modules/` from the lockfile so that each platform gets its own
+native binaries, including when the checkout contains older installed packages.
+GitHub Actions deploys pushes to `master` to GitHub Pages.
+
 [![Screenshot](.github/preview.webp)](https://hugoblox.com/templates/academic-cv/start/?utm_source=github&utm_medium=readme)
 
 <h1 align="center">The Portfolio That Works While You Sleep</h1>

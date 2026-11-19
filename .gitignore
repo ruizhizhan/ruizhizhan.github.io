@@ -4,3 +4,12 @@ _site/
 # Ignore the Gemfile that is generated
 Gemfile.lock
 .DS_Store
+
+# Install dependencies for the current platform instead of checking them in.
+node_modules/
+.pnpm-store/
+
+# Hugo build output and generated caches.
+public/
+resources/
+.hugo_build.lock
