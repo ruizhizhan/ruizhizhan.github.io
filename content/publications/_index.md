@@ -189,6 +189,17 @@ sections:
                 <p class="publication-authors"><strong>Zhan R.</strong> and D. D. B. Koll</p>
               </div>
             </article>
+            <article class="publication-item">
+              <div class="publication-number">04</div>
+              <div>
+                <div class="publication-meta">
+                  <span class="publication-status">In preparation</span>
+                </div>
+                <h2>Lifetimes in Lineland: Can Global-Mean Models Capture Magma-Ocean Evolution on Synchronously Rotating Rocky Planets?</h2>
+                <p class="publication-authors"><strong>Ruizhi Zhan</strong><sup>*</sup>, Harrison Nicholls<sup>*</sup>, Oliver Shorttle, and Daniel D. B. Koll</p>
+                <p class="publication-venue"><sup>*</sup> Co-first authors (equal contribution).</p>
+              </div>
+            </article>
           </div>
         </div>
 
