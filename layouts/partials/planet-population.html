@@ -1,5 +1,4 @@
 {{- $data := resources.Get "exoplanet-census/plot.json" -}}
-{{- $zoomID := printf "planet-population-zoom-%v" (.id | default "0") -}}
 {{- $sourceURL := "https://exoplanetarchive.ipac.caltech.edu/docs/pscp_about.html" -}}
 {{- $style := resources.Get "css/planet-population.css" | minify | fingerprint -}}
 <link rel="stylesheet" href="{{ $style.RelPermalink }}" integrity="{{ $style.Data.Integrity }}">
@@ -9,15 +8,16 @@
     {{- $overview := resources.Get "exoplanet-census/overview.png" | fingerprint -}}
     {{- $detail := resources.Get "exoplanet-census/usp.png" | fingerprint -}}
     {{- $date := time.AsTime $plot.query_date -}}
-    <button class="planet-population__toggle" type="button" data-planet-toggle hidden
-            aria-expanded="false" aria-controls="{{ $zoomID }}">Zoom to small USPs</button>
-    <a class="planet-population__overview" data-planet-overview href="{{ $detail.RelPermalink }}"
-       aria-label="Zoom to small ultra-short-period planets">
-      <img class="planet-population__chart" src="{{ $overview.RelPermalink }}"
-           width="{{ $overview.Width }}" height="{{ $overview.Height }}" loading="lazy" decoding="async"
-           alt="Orbital period versus radius of confirmed exoplanets. The red box marks small ultra-short-period planets.">
-    </a>
-    <div id="{{ $zoomID }}" data-planet-detail hidden>
+    <details class="planet-population__view" aria-label="Exoplanet chart views">
+      <summary class="planet-population__summary">
+        <span class="planet-population__toggle">
+          <span class="planet-population__overview-only">Zoom to small USPs</span>
+          <span class="planet-population__zoom-only">Back to overview</span>
+        </span>
+        <img class="planet-population__chart planet-population__overview-only" src="{{ $overview.RelPermalink }}"
+             width="{{ $overview.Width }}" height="{{ $overview.Height }}" loading="lazy" decoding="async"
+             alt="Orbital period versus radius of confirmed exoplanets. The red box marks small ultra-short-period planets.">
+      </summary>
       <div class="planet-population__stage" data-planet-stage>
         <img class="planet-population__chart" src="{{ $detail.RelPermalink }}"
              width="{{ $detail.Width }}" height="{{ $detail.Height }}" loading="lazy" decoding="async"
@@ -26,6 +26,7 @@
           <a class="planet-population__point" style="left: {{ .x }}%; top: {{ .y }}%;"
              data-planet-name="{{ .name }}" tabindex="-1"
              href="{{ .url }}" target="_blank" rel="noopener"
+             title="{{ .name }}"
              aria-label="{{ .name }} in the NASA Exoplanet Archive"></a>
         {{- end }}
         <span class="planet-population__tooltip" data-planet-tooltip aria-hidden="true" hidden></span>
@@ -38,10 +39,10 @@
           {{- end }}
         </ul>
       </details>
-    </div>
+    </details>
     <figcaption>
-      <span data-planet-overview-caption>{{ $plot.visible }} of {{ $plot.confirmed }} confirmed planets in view.</span>
-      <span data-planet-detail-caption hidden>{{ len $plot.points }} planets with periods under 1 day and radii under 2 R⊕.</span>
+      <span class="planet-population__overview-only">{{ $plot.visible }} of {{ $plot.confirmed }} confirmed planets in view.</span>
+      <span class="planet-population__zoom-only">{{ len $plot.points }} planets with periods under 1 day and radii under 2 R⊕.</span>
       Gray points lack an archive temperature.
       <a href="{{ $sourceURL }}">NASA Exoplanet Archive</a>, queried <time datetime="{{ $plot.query_date }}">{{ $date.Format "2 January 2006" }}</time> UTC.
     </figcaption>
@@ -56,5 +57,5 @@
 </figure>
 {{- with $data }}
   {{- $script := resources.Get "js/planet-population.js" | minify | fingerprint }}
-  <script src="{{ $script.RelPermalink }}" integrity="{{ $script.Data.Integrity }}" defer></script>
+  <script src="{{ $script.RelPermalink }}" integrity="{{ $script.Data.Integrity }}" async></script>
 {{- end }}

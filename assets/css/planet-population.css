@@ -25,8 +25,30 @@
   cursor: zoom-in;
 }
 
+.planet-population__summary {
+  display: block;
+  list-style: none;
+  cursor: zoom-in;
+}
+
+.planet-population__summary::-webkit-details-marker {
+  display: none;
+}
+
+.planet-population__view[open] > .planet-population__summary {
+  cursor: zoom-out;
+}
+
+.planet-population__view[open] .planet-population__overview-only,
+.planet-population__view[open] + figcaption .planet-population__overview-only,
+.planet-population__view:not([open]) .planet-population__zoom-only,
+.planet-population__view:not([open]) + figcaption .planet-population__zoom-only {
+  display: none;
+}
+
 .planet-population__toggle {
   display: block;
+  width: fit-content;
   margin: 0 0 0.5rem auto;
   min-height: 2.5rem;
   padding: 0.4rem 0.8rem;
@@ -36,7 +58,6 @@
   color: inherit;
   font-size: 0.875rem;
   font-weight: 650;
-  cursor: pointer;
 }
 
 .planet-population :is(a, button, summary):focus-visible {

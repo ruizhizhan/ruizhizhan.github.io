@@ -1,18 +1,16 @@
-document.querySelectorAll("[data-planet-population]").forEach((figure) => {
-  const toggle = figure.querySelector("[data-planet-toggle]");
-  if (!toggle || !toggle.hidden) return;
+document.querySelectorAll("[data-planet-stage]").forEach((stage) => {
+  if (stage.dataset.interactive) return;
+  stage.dataset.interactive = "true";
 
-  const overview = figure.querySelector("[data-planet-overview]");
-  const detail = figure.querySelector("[data-planet-detail]");
-  const overviewCaption = figure.querySelector("[data-planet-overview-caption]");
-  const detailCaption = figure.querySelector("[data-planet-detail-caption]");
-  const stage = figure.querySelector("[data-planet-stage]");
-  const tooltip = figure.querySelector("[data-planet-tooltip]");
-  const points = Array.from(stage.querySelectorAll("[data-planet-name]"), (link) => ({
-    link,
-    x: parseFloat(link.style.left) / 100,
-    y: parseFloat(link.style.top) / 100,
-  }));
+  const tooltip = stage.querySelector("[data-planet-tooltip]");
+  const points = Array.from(stage.querySelectorAll("[data-planet-name]"), (link) => {
+    link.removeAttribute("title");
+    return {
+      link,
+      x: parseFloat(link.style.left) / 100,
+      y: parseFloat(link.style.top) / 100,
+    };
+  });
   let highlighted = null;
 
   function showPoint(point) {
@@ -47,24 +45,7 @@ document.querySelectorAll("[data-planet-population]").forEach((figure) => {
     return nearest;
   }
 
-  function setZoom(zoomed) {
-    overview.hidden = zoomed;
-    overviewCaption.hidden = zoomed;
-    detail.hidden = !zoomed;
-    detailCaption.hidden = !zoomed;
-    toggle.setAttribute("aria-expanded", String(zoomed));
-    toggle.textContent = zoomed ? "Back to overview" : "Zoom to small USPs";
-    showPoint(null);
-  }
-
-  toggle.hidden = false;
-  toggle.addEventListener("click", () => setZoom(detail.hidden));
-  overview.addEventListener("click", (event) => {
-    if (event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
-    event.preventDefault();
-    setZoom(true);
-    toggle.focus({ preventScroll: true });
-  });
+  stage.closest(".planet-population__view").addEventListener("toggle", () => showPoint(null));
   stage.addEventListener("pointermove", (event) => showPoint(nearestPoint(event)));
   stage.addEventListener("pointerleave", () => showPoint(null));
   stage.addEventListener("click", (event) => {
