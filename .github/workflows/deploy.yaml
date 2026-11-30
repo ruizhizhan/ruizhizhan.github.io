@@ -8,6 +8,8 @@ on:
   # Trigger the workflow every time you push to the `master` branch
   push:
     branches: ['master']
+  schedule:
+    - cron: '23 1 * * *' # Daily at 09:23 in Asia/Shanghai
   # Allows you to run this workflow manually from the Actions tab on GitHub
   workflow_dispatch:
 
@@ -88,6 +90,28 @@ jobs:
     - name: Setup Pages
       id: pages
       uses: actions/configure-pages@v6
+
+    - name: Setup Python for the exoplanet census
+      uses: actions/setup-python@v5
+      with:
+        python-version: '3.11'
+        cache: pip
+        cache-dependency-path: scripts/requirements-exoplanet-plot.txt
+
+    - name: Fetch the NASA catalogue and redraw the exoplanet figures
+      run: |
+        python -m pip install -r scripts/requirements-exoplanet-plot.txt
+        python scripts/update_exoplanet_plot.py --save-input "$RUNNER_TEMP/pscomppars.csv"
+
+    - name: Archive the exoplanet plot inputs
+      uses: actions/upload-artifact@v4
+      with:
+        name: exoplanet-plot-inputs
+        path: |
+          ${{ runner.temp }}/pscomppars.csv
+          assets/exoplanet-census/plot.json
+        if-no-files-found: error
+        retention-days: 30
 
     - name: Build with Hugo
       env:

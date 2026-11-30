@@ -18,6 +18,26 @@ recreates `node_modules/` from the lockfile so that each platform gets its own
 native binaries, including when the checkout contains older installed packages.
 GitHub Actions deploys pushes to `master` to GitHub Pages.
 
+## Exoplanet population figure
+
+The Pages workflow queries the NASA Exoplanet Archive’s `pscomppars` table and
+redraws the overview and USP zoom each day at 01:23 UTC (09:23 in Shanghai).
+It also refreshes both views on pushes to `master` and manual deployments.
+The workflow archives the input CSV and plot metadata with the query, input
+checksum, and source commit for 30 days.
+
+Run the same refresh locally before starting Hugo:
+
+```sh
+python -m pip install -r scripts/requirements-exoplanet-plot.txt
+python scripts/update_exoplanet_plot.py
+```
+
+Replay an archived query by passing `--input-csv /path/to/pscomppars.csv` and
+`--query-date YYYY-MM-DD`. The plot uses orbital periods in days, radii in
+Earth radii, and archive equilibrium temperatures in kelvin. The zoom selects
+positive radii below 2 Earth radii and positive periods below 1 day.
+
 [![Screenshot](.github/preview.webp)](https://hugoblox.com/templates/academic-cv/start/?utm_source=github&utm_medium=readme)
 
 <h1 align="center">The Portfolio That Works While You Sleep</h1>

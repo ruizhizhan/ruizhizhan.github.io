@@ -13,3 +13,6 @@ node_modules/
 public/
 resources/
 .hugo_build.lock
+
+# NASA Exoplanet Archive plot data generated before running Hugo.
+assets/exoplanet-census/

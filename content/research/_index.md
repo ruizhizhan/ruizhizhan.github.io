@@ -482,10 +482,7 @@ sections:
                 <p class="research-copy">Ultra-short-period rocky planets, with orbital periods of hours to days, are among the most favorable small planets for atmospheric characterization. They can be habitable-zone planets around white dwarfs, warm terrestrial planets around M stars such as TRAPPIST-1 b, or lava worlds around K or G stars such as 55 Cancri e and TOI-561 b.</p>
                 <p class="research-copy">Many ultra-short-period rocky planets orbit so close to their host stars that they are likely tidally locked, with permanent daysides and nightsides. At the same time, their short orbital periods correspond to rapid synchronous rotation. Much of my PhD work focuses on modeling the atmospheres of these close-in, tidally locked rocky worlds. Read the blocks below for more information.</p>
               </div>
-              <figure class="research-usp__figure">
-                <img src="/images/exoplanet_distribution.png" alt="Orbital period, planet radius, and equilibrium temperature of confirmed exoplanets">
-                <figcaption class="research-usp__caption">Orbital period, planet radius, and equilibrium temperature of confirmed exoplanets. NASA Exoplanet Archive queried on 7 October 2026.</figcaption>
-              </figure>
+              {{< planet-population class="research-usp__figure" >}}
             </div>
           </section>
 
