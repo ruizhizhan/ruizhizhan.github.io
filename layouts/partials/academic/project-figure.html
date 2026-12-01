@@ -1,0 +1,15 @@
+{{- $original := resources.Get (printf "science/%s" .project.figure) -}}
+{{- $name := replaceRE `\.[^.]+$` "" .project.figure -}}
+{{- $light := resources.Get (printf "research-figures/%s.webp" $name) -}}
+{{- $dark := resources.Get (printf "research-figures/%s-dark.webp" $name) -}}
+<figure class="academic-figure{{ if and $light $dark }} academic-figure--themed{{ end }}">
+  <a href="{{ relURL (printf "images/%s" .project.figure) }}" aria-label="Open full-size figure for {{ .project.title }}">
+    {{ if and $light $dark }}
+      {{ partial "academic/image.html" (dict "source" $light "class" "academic-figure-light" "alt" .project.alt "sizes" .sizes) }}
+      {{ partial "academic/image.html" (dict "source" $dark "class" "academic-figure-dark" "alt" .project.alt "sizes" .sizes) }}
+    {{ else }}
+      {{ partial "academic/image.html" (dict "source" $original "alt" .project.alt "sizes" .sizes) }}
+    {{ end }}
+  </a>
+  <figcaption>{{ .project.caption }}</figcaption>
+</figure>

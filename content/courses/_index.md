@@ -1,5 +1,5 @@
 ---
-title: Courses
+title: Notes
 summary: My courses
 type: landing
 
@@ -19,9 +19,9 @@ sections:
         folders:
           - courses
     design:
-      view: masonry
+      view: article-grid
       show_read_time: false
       show_date: false
       show_read_more: false
-      columns: 3
+      columns: 1
 ---

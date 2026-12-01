@@ -1,0 +1,28 @@
+{{ define "main" }}
+<main class="academic-page">
+  <div class="academic-wrap academic-document">
+    <header class="academic-page-header">
+      <h1>{{ .Title }}</h1>
+      {{ with .Params.intro }}<p class="academic-lede">{{ . }}</p>{{ end }}
+      {{ with .Params.download }}
+        <a class="academic-button" href="{{ . | relURL }}" download>Download CV (PDF)</a>
+      {{ end }}
+      {{ with .Params.contents_label }}
+        <details class="academic-contents">
+          <summary>{{ . }}</summary>
+          {{ $.TableOfContents }}
+        </details>
+      {{ else with .Params.jump }}
+        <nav aria-label="On this page">
+          <ul class="academic-link-list">
+            {{ range . }}<li><a href="#{{ .id }}">{{ .title }}</a></li>{{ end }}
+          </ul>
+        </nav>
+      {{ end }}
+    </header>
+    <div class="academic-prose academic-{{ .Section | default .File.ContentBaseName }}">
+      {{ .Content }}
+    </div>
+  </div>
+</main>
+{{ end }}

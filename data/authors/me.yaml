@@ -5,14 +5,13 @@ name:
   display: Ruizhi Zhan
   given: Ruizhi
   family: Zhan
-  alternate: '詹睿知'
   pronouns: she/her
 postnominals:
   - 
 status:
   icon: "🔭"
 
-role: Final-year PhD Student
+role: PhD Student
 
 affiliations:
   - name: Department of Atmospheric and Oceanic Sciences, Peking University
@@ -21,16 +20,19 @@ affiliations:
 links:
   - icon: at-symbol
     url: mailto:ruizhi.zhan@stu.pku.edu.cn
-    label: E-mail Me
+    label: Email
   - icon: academicons/cv
-    url: https://ruizhizhan.github.io/uploads/cv_06_2026.pdf
+    url: cv/
     label: CV
   - icon: brands/github
     url: https://github.com/ruizhizhan
+    label: GitHub
   - icon: academicons/google-scholar
     url: https://scholar.google.com/citations?user=qaMKt4MAAAAJ&hl=zh-CN
+    label: Google Scholar
   - icon: academicons/orcid
     url: https://orcid.org/0009-0005-4936-7289
+    label: ORCID
 
 interests:
  - Exoplanets

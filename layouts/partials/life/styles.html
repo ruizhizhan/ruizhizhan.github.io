@@ -181,16 +181,12 @@
     font-weight: 700;
   }
 
-  .life-music-photos {
-    display: grid;
-    gap: 1.5rem;
-  }
-
-  .life-music-photos figure {
+  .life-music-photo {
     margin: 0;
+    max-width: 310px;
   }
 
-  .life-music-photos img {
+  .life-music-photo img {
     background: var(--life-soft);
     border-radius: 8px;
     display: block;
@@ -198,7 +194,7 @@
     width: 100%;
   }
 
-  .life-music-photos figcaption {
+  .life-music-photo figcaption {
     color: var(--life-subtle);
     font-size: 0.85rem;
     line-height: 1.5;
@@ -484,11 +480,6 @@
       grid-template-columns: 1fr;
     }
 
-    .life-music-photos {
-      align-items: start;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
     .life-hero,
     .life-card,
     .life-feature {
@@ -527,10 +518,6 @@
   }
 
   @media (max-width: 560px) {
-    .life-music-photos {
-      grid-template-columns: 1fr;
-    }
-
     .life-shell {
       margin-top: -2rem;
     }

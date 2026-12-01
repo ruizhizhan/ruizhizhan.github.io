@@ -1,0 +1,63 @@
+{{ define "main" }}
+<main class="academic-page academic-research">
+  <header class="academic-page-header academic-research-hero">
+    <img class="academic-research-hero-image" src="{{ "images/trappist1-system.jpg" | relURL }}"
+         width="640" height="349" alt="" fetchpriority="high">
+    <div class="academic-wrap">
+      <h1>{{ .Title }}</h1>
+      <div class="academic-lede">{{ .Content }}</div>
+      <nav aria-label="Research topics">
+        <ul class="academic-link-list">
+          {{ range .Params.topics }}<li><a href="#{{ .anchor }}">{{ .title }}</a></li>{{ end }}
+        </ul>
+      </nav>
+      <p class="academic-research-credit">TRAPPIST-1 planetary system, artist’s illustration · <a href="https://d2pn8kiwq2w21t.cloudfront.net/images/poetry_slide13_PIA22093_vX7eMbL.width-640.jpg">NASA/JPL-Caltech</a></p>
+    </div>
+  </header>
+
+  <div class="academic-wrap">
+    <section class="academic-context academic-research-intro" aria-labelledby="close-in-worlds">
+      <h2 id="close-in-worlds">From temperate worlds to lava planets</h2>
+      <p>Much of my PhD research focuses on close-in rocky planets, including temperate planets that could orbit white dwarfs, warm worlds such as TRAPPIST-1 b, and lava planets such as 55 Cancri e and TOI-561 b.</p>
+      <p>At orbital periods of hours to days, many such planets are likely to rotate synchronously. Their rapid rotation and permanent daysides and nightsides make them laboratories for atmospheric dynamics. Frequent orbits also give us more opportunities to measure their emission.</p>
+    </section>
+
+    <section class="academic-section academic-research-projects" aria-labelledby="research-projects">
+      <div class="academic-section-heading">
+        <h2 id="research-projects">Research projects</h2>
+        <a href="{{ (site.GetPage "/publications").RelPermalink }}">Publications</a>
+      </div>
+      {{ partial "academic/projects.html" (dict "projects" .Params.projects "expanded" true) }}
+      {{ with .Params.atmospheric_stability }}
+        <article class="academic-project academic-project--text" id="atmospheric-stability" aria-labelledby="atmospheric-stability-title">
+          <div class="academic-project-copy">
+            <p class="academic-label">Climate and habitability · Work in progress</p>
+            <h3 id="atmospheric-stability-title">{{ .title }}</h3>
+            <p>{{ .summary }}</p>
+          </div>
+        </article>
+      {{ end }}
+    </section>
+
+    <section class="academic-evolution" id="evolution" aria-labelledby="evolution-title">
+      <h2 id="evolution-title">Planetary evolution</h2>
+      <p class="academic-label">Work in progress</p>
+      {{ range .Params.evolution }}
+        <article>
+          <h3>{{ .title }}</h3>
+          <p>{{ .summary }}</p>
+        </article>
+      {{ end }}
+    </section>
+
+    <section class="academic-context academic-population" aria-labelledby="orbital-context">
+      <div>
+        <h2 id="orbital-context">Close-in planets in context</h2>
+        <p>I focus on small ultra-short-period (USP) planets, with orbital periods shorter than one day and radii below twice Earth’s radius. The figure highlights this sample within the broader population of confirmed exoplanets. 55 Cancri e is one example.</p>
+        <p><a href="{{ (site.GetPage "/research/hot_gcm").RelPermalink }}">Read about the modeling pipeline</a> · <a href="{{ (site.GetPage "/tools").RelPermalink }}">Tools and software</a></p>
+      </div>
+      {{ partial "academic/population-figure.html" . }}
+    </section>
+  </div>
+</main>
+{{ end }}

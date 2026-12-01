@@ -19,12 +19,9 @@ hugoblox:
     # Schema.org type for structured data
     type: person                        # person | organization | local_business
     # Short tagline displayed on your site
-    tagline: ""
+    tagline: "Atmospheres and evolution of rocky planets"
     # Site meta description for search engines and social sharing
-    description: "The highly-customizable Hugo Academic theme powered by Hugo Blox Builder. Easily create your personal academic website."
-    # Social accounts (used for meta tags like Twitter Cards)
-    social:
-      twitter: "BuildLore"              # Twitter/X handle for Twitter Cards (without @)
+    description: "Research by Ruizhi Zhan on the atmospheres, climates, and evolution of rocky exoplanets."
 
   # ────────────────────────────────────────────────────────────────────────────
   # THEME
@@ -87,7 +84,7 @@ hugoblox:
     # Stick to top on scroll
     sticky: true
     # Menu alignment
-    align: center                       # left | center | right
+    align: right                        # left | center | right
     # Feature toggles
     search: true
     theme_toggle: true

@@ -7,5 +7,8 @@
   {{- $small := .Fit "640x420 webp q82" -}}
   {{- $medium := .Fit "960x640 webp q84" -}}
   {{- $large := .Fit "1400x900 webp q86" -}}
-  <img class="{{ $class }}" src="{{ $medium.RelPermalink }}" srcset="{{ $small.RelPermalink }} 640w, {{ $medium.RelPermalink }} 960w, {{ $large.RelPermalink }} 1400w" sizes="{{ $sizes }}" alt="{{ $alt }}" loading="{{ $loading }}" decoding="async">
+  <img class="{{ $class }}" src="{{ $medium.RelPermalink }}"
+       srcset="{{ $small.RelPermalink }} {{ $small.Width }}w, {{ $medium.RelPermalink }} {{ $medium.Width }}w, {{ $large.RelPermalink }} {{ $large.Width }}w"
+       sizes="{{ $sizes }}" width="{{ $medium.Width }}" height="{{ $medium.Height }}"
+       alt="{{ $alt }}" loading="{{ $loading }}" decoding="async">
 {{- end -}}

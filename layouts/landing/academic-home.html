@@ -1,0 +1,107 @@
+{{ define "main" }}
+{{ $profile := partial "functions/get_author_profile" "me" }}
+{{ $sky := resources.Get "media/background.jpg" }}
+{{ $skySmall := $sky.Resize "800x jpg q86" }}
+{{ $skyMedium := $sky.Resize "1400x jpg q87" }}
+{{ $skyLarge := $sky.Resize "2200x jpg q88" }}
+{{ $research := site.GetPage "/research" }}
+
+<main class="academic-home">
+  <section class="academic-hero" id="home-intro" aria-labelledby="home-question">
+    <img class="academic-sky" src="{{ $skyMedium.RelPermalink }}"
+         srcset="{{ $skySmall.RelPermalink }} 800w, {{ $skyMedium.RelPermalink }} 1400w, {{ $skyLarge.RelPermalink }} 2200w"
+         sizes="100vw" width="{{ $skyMedium.Width }}" height="{{ $skyMedium.Height }}" alt="" fetchpriority="high">
+    <div class="academic-wrap academic-hero-grid">
+      <div class="academic-profile">
+        {{ with $profile.avatar }}
+          {{ $portrait := .Fill "400x400 Center" }}
+          {{ $portraitLarge := .Fill "640x640 Center" }}
+          <img class="academic-portrait" src="{{ $portrait.RelPermalink }}"
+               srcset="{{ $portrait.RelPermalink }} 400w, {{ $portraitLarge.RelPermalink }} 640w"
+               sizes="(max-width: 759px) clamp(9.25rem, 29vw, 11.5rem), clamp(11.5rem, 15vw, 16.75rem)"
+               width="400" height="400" alt="Portrait of {{ $profile.title }}">
+        {{ end }}
+        <div>
+          <p class="academic-name">{{ $profile.title }}</p>
+          {{ with $profile.pronouns }}<p class="academic-pronouns">{{ . }}</p>{{ end }}
+        </div>
+        <div class="academic-affiliation">
+          <p class="academic-role">{{ site.Data.authors.me.role }}</p>
+          {{ range site.Data.authors.me.affiliations }}<p><a href="{{ .url }}">{{ .name }}</a></p>{{ end }}
+        </div>
+        <nav class="academic-hero-links" aria-label="Academic profiles and contact">
+          {{ $publications := dict "icon" "book-open" "url" (site.GetPage "/publications").RelPermalink "label" "Publications" }}
+          {{ range site.Data.authors.me.links | append $publications }}
+            <a href="{{ .url | relURL | safeURL }}" aria-label="{{ .label }}" title="{{ .label }}">
+              {{ partial "functions/get_icon" (dict "name" .icon "attributes" `aria-hidden="true" focusable="false"`) }}
+            </a>
+          {{ end }}
+        </nav>
+      </div>
+
+      <div class="academic-hero-copy">
+        <p class="academic-label">Rocky Exoplanets · Atmospheres, Climate, and Evolution</p>
+        <h1 id="home-question">{{ range $i, $clause := .Params.question }}{{ if $i }} {{ end }}<span>{{ $clause }}</span>{{ end }}</h1>
+        <p class="academic-hero-intro">{{ .Params.introduction }}</p>
+      </div>
+    </div>
+    <p class="academic-photo-credit">Photograph © 2025 Ruizhi Zhan · Qinghai, China · August 2025</p>
+  </section>
+
+  <nav class="academic-home-contents" aria-label="Homepage sections">
+    <ul class="academic-wrap">
+      <li><a href="#home-intro">Overview</a></li>
+      <li><a href="#home-topics">Research interests</a></li>
+      <li><a href="#selected-research">Research highlights</a></li>
+      <li><a href="#home-about">About me</a></li>
+    </ul>
+  </nav>
+
+  <section class="academic-topics-band" id="home-topics" aria-labelledby="interests-title">
+    <div class="academic-wrap academic-interests">
+      <h2 id="interests-title">Research interests</h2>
+      <div class="academic-interest-plate">
+        {{ partial "academic/population-figure.html" . }}
+        {{ range $research.Params.topics }}
+          <article class="academic-interest-note">
+            <h3><a href="{{ $research.RelPermalink }}#{{ .anchor }}">{{ .title }}</a></h3>
+            <p>{{ .summary }}</p>
+          </article>
+        {{ end }}
+      </div>
+    </div>
+  </section>
+
+  <section class="academic-selected" id="selected-research" aria-labelledby="selected-title">
+    <div class="academic-wrap academic-study-layout">
+      <header class="academic-study-index">
+        <h2 id="selected-title">Research <em>highlights</em></h2>
+        <nav aria-label="Highlighted projects">
+          {{ range $research.Params.projects }}
+            <a href="#{{ .anchor }}">{{ .index_title | default .title }}</a>
+          {{ end }}
+        </nav>
+        <a href="{{ $research.RelPermalink }}">All research <span aria-hidden="true">↗</span></a>
+      </header>
+      <div class="academic-study-plates">
+        {{ partial "academic/projects.html" (dict "projects" $research.Params.projects "plates" true) }}
+      </div>
+    </div>
+  </section>
+
+  <section class="academic-about-band" id="home-about" aria-labelledby="about-title">
+    <div class="academic-wrap academic-about-preamble">
+      <h2 id="about-title">About <em>me</em></h2>
+      <div class="academic-about-copy">
+        {{ .RenderString (dict "display" "block") .Params.about }}
+      </div>
+    </div>
+    <a class="academic-panorama" href="{{ (site.GetPage "/life/photography").RelPermalink }}">
+      {{ partial "life/image.html" (dict "src" "media/albums/2026summer/riverside_after_dark.jpeg" "alt" "Riverside after dark" "sizes" "100vw") }}
+      <span>Photography</span>
+    </a>
+  </section>
+</main>
+{{ $script := resources.Get "js/home-chapters.js" | minify | fingerprint }}
+<script src="{{ $script.RelPermalink }}" integrity="{{ $script.Data.Integrity }}" defer></script>
+{{ end }}

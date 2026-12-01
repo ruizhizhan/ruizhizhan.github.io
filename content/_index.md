@@ -1,53 +1,25 @@
 ---
-# Leave the homepage title empty to use the site title
 title: ''
-date: 2022-10-24
 type: landing
+layout: academic-home
+description: Ruizhi Zhan studies the atmospheres, climates, and evolution of rocky exoplanets.
+params:
+  question:
+    - What shapes the diversity of rocky worlds,
+    - and where does Earth fit within this diversity?
+  introduction: I study rocky exoplanet atmospheres, focusing on how atmospheric dynamics shape their climates, evolution, and observable properties.
+  about: |
+    I’m a PhD student at Peking University, advised by [Daniel D. B. Koll](https://danielkoll.github.io/), and am seeking postdoctoral opportunities in exoplanet atmospheres, habitability, and planetary evolution. From May to November 2026, I was a visiting PhD student at the University of Cambridge.
 
-design:
-  # Default section spacing
-  spacing: '6rem'
+    I’ve been curious about space since childhood. That curiosity led me to study physics at Wuhan University, where I joined the [Qibin (启斌) Astronomy Program](https://news.whu.edu.cn/info/1015/69188.htm) and first learned to model strong gravitational lenses. My interest in exoplanets began during my undergraduate studies and I investigated habitable zones around white dwarfs for my undergraduate thesis.
 
-sections:
-  - block: resume-biography-3
-    id: home-intro
-    content:
-      # Choose a user profile to display (a folder name within `content/authors/`)
-      username: me
-      text: |
-        Hi there! I am a final-year PhD student at the [Department of Atmospheric and Oceanic Sciences](https://www.atmos.pku.edu.cn/), [Peking University](https://www.pku.edu.cn/), under the supervision of [Prof. Daniel Koll](https://danielkoll.github.io/). I am currently seeking _postdoctoral opportunities_ in exoplanet atmospheres, habitability, planetary evolution, and related areas. I received my BSc in Physics and Astronomy from [Wuhan University](https://www.whu.edu.cn/) in 2022. From May to November 2026, I am also a visiting PhD student at the [Institute of Astronomy](https://www.ast.cam.ac.uk/), [University of Cambridge](https://www.cam.ac.uk/).
+    Beyond research, I enjoy [music](/life/#music) and keeping a [visual diary](/life/photography/) of the world as I see it.
 
-        I have been longing for the universe and space since I was a child. This passion led me to choose physics as my major in college, where I was fortunate to join the Qibin (启斌) Astronomy Program and gained some hands-on experience in modeling strong gravitational lensing. Later by chance, I got to know and fell in love with the field of [exoplanets](https://en.wikipedia.org/wiki/Exoplanet), the worlds beyond the Solar System. 
+    ### Personal websites {#personal-websites}
 
-        Now I work on the [**atmospheres of exoplanets**](/research/), mainly the small terrestrial ones. As of February 2026, there are 6,100 confirmed exoplanets, yet characterizing their atmospheres remains a challenge in modern astronomy. Nevertheless, atmospheric studies, including the chemistry and dynamics, are of central importance. Atmospheres provide crucial insights into how exoplanets form and evolve over time, which in turn help better understand Solar System planets. Atmospheres of exoplanets are diverse and make some of them potentially habitable for life.
-      button:
-        text: Download CV
-        url: uploads/cv_06_2026.pdf
-      headings:
-        about: About Me
-        education: '' # read from me.yaml
-        interests: ''
-    design:
-      # Keep the galaxy treatment local to this section in either site theme.
-      background:
-        text_color_light: true
-        image:
-          filename: background.jpg
-          parallax: false
+    *Links to my advisor’s, collaborators’, and friends’ websites*
 
-      # Name heading sizing to accommodate long or short names
-      name:
-        size: md # Options: xs, sm, md, lg (default), xl
+    [Daniel D. B. Koll](https://danielkoll.github.io/) · [Jun Yang](https://faculty.pku.edu.cn/junyang/en/index/12353/list/index.htm) · [Feng Ding](https://faculty.pku.edu.cn/dingfeng/en/lwcg/46581/list/index.htm)
 
-      # Avatar customization
-      avatar:
-        size: medium # Options: small (150px), medium (200px, default), large (320px), xl (400px), xxl (500px)
-        shape: circle # Options: circle (default), square, rounded
-
-  - block: markdown
-    id: home-topics
-    content:
-      title: Research interests
-      text: |
-        {{< planet-population >}}
+    [Jiachen Liu](https://jiachenliu-atmos.github.io/) · [Mei Ting Mak](https://meitingmak.github.io/) · [Yueyun Ouyang](https://www.physics.ox.ac.uk/our-people/ouyang) · [Yichen Gao](https://github.com/yichenGao911) · [Xuan Ji](https://www.cita.utoronto.ca/~xuanji/) · [Harrison Nicholls](https://www.h-nicholls.space/index.html)
 ---

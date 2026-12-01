@@ -19,16 +19,10 @@
         <div class="life-content life-story-content">
           {{ .RenderString (dict "display" "block") .Params.music.body }}
         </div>
-        <div class="life-music-photos">
-          <figure>
-            {{ partial "life/image.html" (dict "src" "media/albums/music/playing-erhu.png" "alt" "Holding my erhu and bow" "sizes" "(min-width: 901px) 310px, (min-width: 561px) 45vw, 100vw" "loading" "eager") }}
-            <figcaption>With my erhu</figcaption>
-          </figure>
-          <figure>
-            {{ partial "life/image.html" (dict "src" "media/albums/music/choir.jpg" "alt" "Singing with the choir" "sizes" "(min-width: 901px) 310px, (min-width: 561px) 45vw, 100vw") }}
-            <figcaption>Singing together</figcaption>
-          </figure>
-        </div>
+        <figure class="life-music-photo">
+          {{ partial "life/image.html" (dict "src" "media/albums/music/choir.jpg" "alt" "Singing with the choir" "sizes" "(min-width: 350px) 310px, 92vw") }}
+          <figcaption>Singing together</figcaption>
+        </figure>
       </div>
     </div>
   </section>

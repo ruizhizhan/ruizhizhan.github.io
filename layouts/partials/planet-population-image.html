@@ -1,0 +1,9 @@
+{{- $dark := resources.Get (printf "exoplanet-census/%s-dark.png" .name) -}}
+{{- $light := resources.Get (printf "exoplanet-census/%s.png" .name) | fingerprint -}}
+<img class="planet-population__chart{{ if $dark }} planet-population__chart--light{{ end }}" src="{{ $light.RelPermalink }}"
+     width="{{ $light.Width }}" height="{{ $light.Height }}" loading="lazy" decoding="async" alt="{{ .alt }}">
+{{- with $dark }}
+  {{- $image := . | fingerprint }}
+  <img class="planet-population__chart planet-population__chart--dark" src="{{ $image.RelPermalink }}"
+       width="{{ $image.Width }}" height="{{ $image.Height }}" loading="lazy" decoding="async" alt="{{ $.alt }}">
+{{- end }}

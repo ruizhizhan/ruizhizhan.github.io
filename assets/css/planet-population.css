@@ -15,9 +15,40 @@
   height: auto;
   margin: 0;
   border: 0;
-  background: white;
+  background: transparent;
   filter: none;
   mask-image: none;
+}
+
+.planet-population .planet-population__chart--dark,
+html.dark .planet-population .planet-population__chart--light {
+  display: none;
+}
+
+html.dark .planet-population .planet-population__chart--dark {
+  display: block;
+}
+
+html.dark .planet-population .planet-population__chart--fallback {
+  background: #e5e7eb;
+  border-radius: 0.35rem;
+}
+
+.planet-population__overview-plot,
+.planet-population__stage {
+  display: block;
+  position: relative;
+  aspect-ratio: var(--planet-population-aspect);
+}
+
+.planet-population :is(.planet-population__overview-plot, .planet-population__stage, .planet-population__transition) > .planet-population__chart {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+}
+
+.planet-population__overview-plot {
+  overflow: clip;
 }
 
 .planet-population__overview {
@@ -39,10 +70,7 @@
   cursor: zoom-out;
 }
 
-.planet-population__view[open] .planet-population__overview-only,
-.planet-population__view[open] + figcaption .planet-population__overview-only,
-.planet-population__view:not([open]) .planet-population__zoom-only,
-.planet-population__view:not([open]) + figcaption .planet-population__zoom-only {
+.planet-population__view[open] .planet-population__overview-plot {
   display: none;
 }
 
@@ -66,8 +94,31 @@
 }
 
 .planet-population__stage {
-  position: relative;
   isolation: isolate;
+}
+
+.planet-population__stage[data-interactive] {
+  cursor: zoom-out;
+}
+
+.planet-population__transition {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  clip-path: inset(var(--planet-panel-top) calc(100% - var(--planet-panel-right))
+    calc(100% - var(--planet-panel-bottom)) var(--planet-panel-left));
+  pointer-events: none;
+}
+
+/* Keep the fixed frame, labels and colorbar visible around the moving panel. */
+.planet-population .is-zooming > .planet-population__chart {
+  clip-path: polygon(evenodd,
+    0 0, 100% 0, 100% 100%, 0 100%, 0 0,
+    var(--planet-panel-left) var(--planet-panel-top),
+    var(--planet-panel-right) var(--planet-panel-top),
+    var(--planet-panel-right) var(--planet-panel-bottom),
+    var(--planet-panel-left) var(--planet-panel-bottom),
+    var(--planet-panel-left) var(--planet-panel-top), 0 0);
 }
 
 .planet-population .planet-population__point {
@@ -79,6 +130,11 @@
   border-radius: 50%;
   color: #1e293b;
   text-decoration: none;
+  cursor: pointer;
+}
+
+html.dark .planet-population .planet-population__point {
+  color: #e6edf6;
 }
 
 .planet-population .planet-population__point.is-nearest {

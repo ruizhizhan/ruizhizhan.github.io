@@ -1,0 +1,9 @@
+{{- $source := .source -}}
+{{- $image := $source.Resize "1000x webp q95" -}}
+{{- $small := $source.Resize "600x webp q95" -}}
+{{- $srcset := printf "%s %dw, %s %dw" $small.RelPermalink $small.Width $image.RelPermalink $image.Width -}}
+{{- if gt $source.Width $image.Width -}}
+  {{- $large := $source.Resize (printf "%dx webp q95" (math.Min 1500 $source.Width | int)) -}}
+  {{- $srcset = printf "%s, %s %dw" $srcset $large.RelPermalink $large.Width -}}
+{{- end -}}
+<img{{ with .class }} class="{{ . }}"{{ end }} src="{{ $image.RelPermalink }}" srcset="{{ $srcset }}" sizes="{{ .sizes }}" width="{{ $image.Width }}" height="{{ $image.Height }}" alt="{{ .alt }}" loading="lazy" decoding="async">

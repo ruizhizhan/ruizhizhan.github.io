@@ -24,3 +24,7 @@ mounts:
     target: layouts
   - source: assets
     target: assets
+  - source: static/images
+    target: assets/science
+  - source: static
+    target: static

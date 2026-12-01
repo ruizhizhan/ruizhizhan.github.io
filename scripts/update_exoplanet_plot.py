@@ -97,6 +97,11 @@ def nasa_url(name: str) -> str:
     return f"{OVERVIEW}{quote(name, safe='')}#planet_{slug}_collapsible"
 
 
+def usp_limits(lower_left: tuple[float, float]) -> tuple[tuple[float, float], tuple[float, float]]:
+    radius, period = lower_left
+    return (radius * 0.9, MAX_USP_RADIUS * 1.04), (period * 0.9, MAX_USP_PERIOD * 1.04)
+
+
 def draw_plot(
     path: Path,
     planets: list[Planet],
@@ -104,19 +109,21 @@ def draw_plot(
     period_range: tuple[float, float],
     *,
     zoom_region: tuple[float, float] | None = None,
-) -> list[dict]:
+    box_color: str = "#a82929",
+) -> dict:
     overview = zoom_region is not None
     marker_size = 12 if overview else 36
-    figure, axes = plt.subplots(figsize=(8, 5.75), dpi=150, facecolor="white")
+    figure, axes = plt.subplots(figsize=(8, 5.75), dpi=150)
     figure.subplots_adjust(left=0.135, bottom=0.145, right=0.80, top=0.89)
     axes.set(xscale="log", yscale="log", xlim=radius_range, ylim=period_range)
     axes.set_xlabel(r"Planet radius ($R_\oplus$)", fontsize=16)
     axes.set_ylabel("Orbital period (days)", fontsize=16)
+    # Keep the axis names fixed when tick labels change with the plotted ranges.
+    axes.xaxis.set_label_coords(0.5, -0.0822)
+    axes.yaxis.set_label_coords(-0.1132, 0.5)
     title = "Confirmed exoplanets" if overview else "Small ultra-short-period planets"
     axes.set_title(title, loc="left", pad=12, fontsize=20, fontweight="semibold")
     axes.tick_params(labelsize=14)
-    axes.grid(which="major", color="#e2e8f0", linewidth=0.8)
-    axes.set_axisbelow(True)
 
     gray = [planet for planet in planets if planet.temperature is None]
     colored = [planet for planet in planets if planet.temperature is not None]
@@ -139,12 +146,12 @@ def draw_plot(
     colorbar.ax.tick_params(labelsize=12)
     colorbar.set_label("Equilibrium temperature (K)", fontsize=12)
 
-    if overview:
+    if zoom_region is not None:
         minimum_radius, minimum_period = zoom_region
         axes.add_patch(Rectangle(
             (minimum_radius, minimum_period),
             MAX_USP_RADIUS - minimum_radius, MAX_USP_PERIOD - minimum_period,
-            facecolor="none", edgecolor="#a82929", linewidth=2, zorder=4,
+            facecolor="none", edgecolor=box_color, linewidth=2, zorder=4,
         ))
     else:
         axes.set_xticks([0.4, 0.6, 1, 1.5, 2], ["0.4", "0.6", "1", "1.5", "2"])
@@ -152,10 +159,30 @@ def draw_plot(
         axes.minorticks_off()
         axes.set(xlim=radius_range, ylim=period_range)
 
-    points = []
-    if not overview:
-        figure.canvas.draw()
-        width, height = figure.canvas.get_width_height()
+    figure.canvas.draw()
+    width, height = figure.canvas.get_width_height()
+    if zoom_region is not None:
+        (radius_min, radius_max), (period_min, period_max) = usp_limits(zoom_region)
+        (left, bottom), (right, top) = axes.transData.transform([
+            (radius_min, period_min), (radius_max, period_max),
+        ])
+        panel = axes.bbox
+        scale_x = panel.width / (right - left)
+        scale_y = panel.height / (top - bottom)
+        metadata = {"panel_zoom": {
+            # The 1 px inset keeps the axis frame outside the animated layer.
+            "left": round(100 * (panel.x0 + 1) / width, 6),
+            "right": round(100 * (panel.x1 - 1) / width, 6),
+            "top": round(100 * (height - panel.y1 + 1) / height, 6),
+            "bottom": round(100 * (height - panel.y0 - 1) / height, 6),
+            # Map the zoomed limits in overview pixels to the fixed panel box.
+            "x": round((panel.x0 - scale_x * left) / width, 6),
+            "y": round((height - panel.y1 - scale_y * (height - top)) / height, 6),
+            "scale_x": round(scale_x, 6),
+            "scale_y": round(scale_y, 6),
+        }}
+    else:
+        points = []
         for planet in planets:
             x, y = axes.transData.transform((planet.radius, planet.period))
             points.append({
@@ -164,9 +191,10 @@ def draw_plot(
                 "x": round(100 * x / width, 4),
                 "y": round(100 * (1 - y / height), 4),
             })
-    figure.savefig(path, dpi="figure")
+        metadata = {"points": points}
+    figure.savefig(path, dpi="figure", transparent=True)
     plt.close(figure)
-    return points
+    return metadata
 
 
 def main() -> None:
@@ -198,6 +226,7 @@ def main() -> None:
     zoom_period = min(0.15, min(planet.period for planet in small_usps))
     radius_range = (min(0.3, zoom_radius * 0.9), 10)
     period_range = (min(0.1, zoom_period * 0.9), 100)
+    zoom_region = (zoom_radius, zoom_period)
     visible = [
         planet for planet in planets
         if radius_range[0] <= planet.radius <= radius_range[1]
@@ -207,15 +236,22 @@ def main() -> None:
     args.output_dir.mkdir(parents=True, exist_ok=True)
     with TemporaryDirectory(dir=args.output_dir) as temp:
         scratch = Path(temp)
-        draw_plot(
-            scratch / "overview.png", visible, radius_range, period_range,
-            zoom_region=(zoom_radius, zoom_period),
-        )
-        points = draw_plot(
-            scratch / "usp.png", small_usps,
-            (zoom_radius * 0.9, MAX_USP_RADIUS * 1.04),
-            (zoom_period * 0.9, MAX_USP_PERIOD * 1.04),
-        )
+        for suffix, ink, box_color in (("", "#172032", "#a82929"), ("-dark", "#e6edf6", "#f07878")):
+            # Theme variants share projection, marker colors and temperature scale.
+            with plt.rc_context({
+                "text.color": ink,
+                "axes.labelcolor": ink,
+                "axes.edgecolor": ink,
+                "xtick.color": ink,
+                "ytick.color": ink,
+            }):
+                overview_metadata = draw_plot(
+                    scratch / f"overview{suffix}.png", visible, radius_range, period_range,
+                    zoom_region=zoom_region, box_color=box_color,
+                )
+                usp_metadata = draw_plot(
+                    scratch / f"usp{suffix}.png", small_usps, *usp_limits(zoom_region),
+                )
         metadata = {
             "query_date": query_date.isoformat(),
             "source": TAP,
@@ -224,7 +260,8 @@ def main() -> None:
             "revision": os.environ.get("GITHUB_SHA"),
             "confirmed": total,
             "visible": len(visible),
-            "points": points,
+            **overview_metadata,
+            **usp_metadata,
         }
         (scratch / "plot.json").write_text(json.dumps(metadata, indent=2) + "\n", encoding="utf-8")
         for file in sorted(scratch.iterdir()):
@@ -232,7 +269,7 @@ def main() -> None:
     if args.save_input:
         args.save_input.parent.mkdir(parents=True, exist_ok=True)
         args.save_input.write_bytes(payload)
-    print(f"NASA TAP {query_date}: {total} confirmed, {len(visible)} in view, {len(points)} small USPs")
+    print(f"NASA TAP {query_date}: {total} confirmed, {len(visible)} in view, {len(metadata['points'])} small USPs")
 
 
 if __name__ == "__main__":

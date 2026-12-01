@@ -5,23 +5,21 @@
 <figure class="planet-population not-prose {{ .class }}" data-planet-population>
   {{- with $data }}
     {{- $plot := transform.Unmarshal .Content -}}
-    {{- $overview := resources.Get "exoplanet-census/overview.png" | fingerprint -}}
-    {{- $detail := resources.Get "exoplanet-census/usp.png" | fingerprint -}}
     {{- $date := time.AsTime $plot.query_date -}}
-    <details class="planet-population__view" aria-label="Exoplanet chart views">
+    {{- $overview := resources.Get "exoplanet-census/overview.png" -}}
+    <details class="planet-population__view" aria-label="Exoplanet chart views"
+             style="--planet-population-aspect: {{ $overview.Width }} / {{ $overview.Height }}{{ with $plot.panel_zoom }};
+                    --planet-panel-left: {{ .left }}%; --planet-panel-right: {{ .right }}%;
+                    --planet-panel-top: {{ .top }}%; --planet-panel-bottom: {{ .bottom }}%{{ end }}"{{ with $plot.panel_zoom }}
+             data-zoom-x="{{ .x }}" data-zoom-y="{{ .y }}" data-zoom-scale-x="{{ .scale_x }}" data-zoom-scale-y="{{ .scale_y }}"{{ end }}>
       <summary class="planet-population__summary">
-        <span class="planet-population__toggle">
-          <span class="planet-population__overview-only">Zoom to small USPs</span>
-          <span class="planet-population__zoom-only">Back to overview</span>
+        <span class="planet-population__toggle">Toggle USP zoom</span>
+        <span class="planet-population__overview-plot">
+          {{ partial "planet-population-image.html" (dict "name" "overview" "alt" "Orbital period versus radius of confirmed exoplanets. The red box marks small ultra-short-period planets.") }}
         </span>
-        <img class="planet-population__chart planet-population__overview-only" src="{{ $overview.RelPermalink }}"
-             width="{{ $overview.Width }}" height="{{ $overview.Height }}" loading="lazy" decoding="async"
-             alt="Orbital period versus radius of confirmed exoplanets. The red box marks small ultra-short-period planets.">
       </summary>
       <div class="planet-population__stage" data-planet-stage>
-        <img class="planet-population__chart" src="{{ $detail.RelPermalink }}"
-             width="{{ $detail.Width }}" height="{{ $detail.Height }}" loading="lazy" decoding="async"
-             alt="Magnified view of confirmed exoplanets with periods below one day and radii below twice Earth's radius.">
+        {{ partial "planet-population-image.html" (dict "name" "usp" "alt" "Magnified view of confirmed exoplanets with periods below one day and radii below twice Earth's radius.") }}
         {{- range $plot.points }}
           <a class="planet-population__point" style="left: {{ .x }}%; top: {{ .y }}%;"
              data-planet-name="{{ .name }}" tabindex="-1"
@@ -31,28 +29,29 @@
         {{- end }}
         <span class="planet-population__tooltip" data-planet-tooltip aria-hidden="true" hidden></span>
       </div>
-      <details class="planet-population__directory">
-        <summary>Browse {{ len $plot.points }} planets</summary>
-        <ul>
-          {{- range $plot.points }}
-            <li><a href="{{ .url }}" target="_blank" rel="noopener">{{ .name }}</a></li>
-          {{- end }}
-        </ul>
-      </details>
+    </details>
+    <details class="planet-population__directory">
+      <summary>Browse {{ len $plot.points }} small USPs</summary>
+      <ul>
+        {{- range $plot.points }}
+          <li><a href="{{ .url }}" target="_blank" rel="noopener">{{ .name }}</a></li>
+        {{- end }}
+      </ul>
     </details>
     <figcaption>
-      <span class="planet-population__overview-only">{{ $plot.visible }} of {{ $plot.confirmed }} confirmed planets in view.</span>
-      <span class="planet-population__zoom-only">{{ len $plot.points }} planets with periods under 1 day and radii under 2 R⊕.</span>
+      Overview shows {{ $plot.visible }} of {{ $plot.confirmed }} confirmed planets.
+      The USP sample contains {{ len $plot.points }} planets with periods under 1 day and radii under
+      <math aria-label="two Earth radii"><mn>2</mn><mspace width="0.167em"></mspace><msub><mi>R</mi><mo>⊕</mo></msub></math>.
       Gray points lack an archive temperature.
       <a href="{{ $sourceURL }}">NASA Exoplanet Archive</a>, queried <time datetime="{{ $plot.query_date }}">{{ $date.Format "2 January 2006" }}</time> UTC.
     </figcaption>
   {{- else }}
     <a class="planet-population__overview" href="{{ "images/exoplanet_distribution.png" | relURL }}" aria-label="Open full-size exoplanet population figure">
-      <img class="planet-population__chart" src="{{ "images/exoplanet_distribution.png" | relURL }}"
+      <img class="planet-population__chart planet-population__chart--fallback" src="{{ "images/exoplanet_distribution.png" | relURL }}"
            width="1200" height="862" loading="lazy" decoding="async"
            alt="Orbital period versus radius of confirmed exoplanets, colored by equilibrium temperature. A red box marks small ultra-short-period planets.">
     </a>
-    <figcaption><a href="{{ $sourceURL }}">NASA Exoplanet Archive</a>, queried <time datetime="2026-11-30">30 November 2026</time> UTC.</figcaption>
+    <figcaption><a href="{{ $sourceURL }}">NASA Exoplanet Archive</a>, queried <time datetime="2026-12-01">1 December 2026</time> UTC.</figcaption>
   {{- end }}
 </figure>
 {{- with $data }}

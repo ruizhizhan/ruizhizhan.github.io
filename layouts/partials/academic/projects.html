@@ -1,0 +1,20 @@
+{{- range .projects }}
+  <article class="academic-project" id="{{ .anchor }}" aria-labelledby="{{ .anchor }}-title">
+    <div class="academic-project-copy">
+      <p class="academic-label">{{ .theme }}</p>
+      <h3 id="{{ .anchor }}-title">{{ .title }}</h3>
+      {{ if $.plates }}{{ partial "academic/project-figure.html" (dict "project" . "sizes" "(min-width: 1200px) 730px, (min-width: 850px) 62vw, 92vw") }}{{ end }}
+      <p>{{ .summary }}</p>
+      {{ if $.expanded }}<p>{{ .detail }}</p>{{ end }}
+      <ul class="academic-link-list" aria-label="Project links">
+        <li><a href="{{ (site.GetPage .page).RelPermalink }}" aria-label="Project details for {{ .title }}">Project details</a></li>
+        {{ range .links }}
+          {{ $url := .url }}
+          {{ with .page }}{{ $url = (site.GetPage .).RelPermalink }}{{ end }}
+          <li><a href="{{ $url }}">{{ .name }}</a></li>
+        {{ end }}
+      </ul>
+    </div>
+    {{ if not $.plates }}{{ partial "academic/project-figure.html" (dict "project" . "sizes" "(min-width: 1170px) 580px, (min-width: 760px) 52vw, 92vw") }}{{ end }}
+  </article>
+{{- end }}
