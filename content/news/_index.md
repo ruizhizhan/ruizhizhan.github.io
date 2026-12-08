@@ -33,7 +33,7 @@ cascade:
 
 ## 2025 {#news-2025}
 
-- <time datetime="2025-12">December</time> I presented two posters on 55 Cancri e at ICEPF in Shanghai.
+- <time datetime="2025-12">December</time> I presented posters on 55 Cancri e and white dwarf habitable zones at EPF 2025 in Shanghai.
 - <time datetime="2025-05-01">May</time> I gave a [talk on 55 Cancri e](https://doi.org/10.5194/egusphere-egu25-4751) at the EGU General Assembly in Vienna.
 
 ## 2024 {#news-2024}

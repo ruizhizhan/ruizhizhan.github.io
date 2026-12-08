@@ -2,14 +2,24 @@
 {{- range site.Data.photography.photos -}}
   {{- $entry := . -}}
   {{- with resources.Get (printf "media/albums/%s" .src) -}}
-    {{- $thumbnail := . -}}
-    {{- if or (gt .Width 1000) (gt .Height 900) -}}
-      {{- $thumbnail = .Fit "1000x900 webp q86" -}}
+    {{- $orientation := 1 -}}
+    {{- with .Exif -}}
+      {{- $orientation = int (default 1 .Tags.Orientation) -}}
     {{- end -}}
-    {{- $preview := .Fit "48x48 webp q55" -}}
+    {{- $width := .Width -}}
+    {{- $height := .Height -}}
+    {{- if in (slice 5 6 7 8) $orientation -}}
+      {{- $width = .Height -}}
+      {{- $height = .Width -}}
+    {{- end -}}
+    {{- $thumbnail := . -}}
+    {{- if or (gt $orientation 1) (gt $width 1000) (gt $height 900) -}}
+      {{- $thumbnail = .Filter images.AutoOrient (images.Process "fit 1000x900 webp q86") -}}
+    {{- end -}}
+    {{- $preview := .Filter images.AutoOrient (images.Process "fit 48x48 webp q55") -}}
     {{- $dateLabel := "Undated" -}}
     {{- with $entry.date -}}{{- $dateLabel = time.Format "2 January 2006" . -}}{{- end -}}
-    {{- $id := strings.TrimSuffix (path.Ext $entry.src) $entry.src | urlize -}}
+    {{- $id := default (strings.TrimSuffix (path.Ext $entry.src) $entry.src) $entry.id | urlize -}}
     {{- $photos = $photos | append (dict
       "id" $id
       "title" $entry.title
@@ -20,8 +30,8 @@
       "preview" (printf "data:%s;base64,%s" $preview.MediaType.Type ($preview.Content | base64Encode))
       "thumbnail" $thumbnail.RelPermalink
       "image" .RelPermalink
-      "width" .Width
-      "height" .Height
+      "width" $width
+      "height" $height
     ) -}}
   {{- else -}}
     {{- errorf "Photo album image not found: %s" $entry.src -}}

@@ -38,17 +38,24 @@ params:
       summary: I identified a circulation regime for rapidly and synchronously rotating planets around white dwarfs. In this “bat rotation” regime, the mean equatorial flow becomes westward and the warmest surface regions shift toward the midlatitudes.
       detail: Greater dayside cloud cover and a drier stratosphere allow temperate climates at higher levels of stellar irradiation in our simulations. We used shallow-water theory to explain the transition and predicted distinct thermal phase curves.
       page: /research/wd_hz
-      figure: 4rotatorTS.png
-      alt: Surface temperature maps and zonal-mean wind sections for four simulated rotation periods.
-      caption: Surface temperatures and zonal winds across four rotation regimes, from bat rotation at left to slow rotation at right.
+      visual: white-dwarf-globe
       links:
         - name: Journal article
           url: https://doi.org/10.3847/1538-4357/ad54c1
   atmospheric_stability:
     title: Can thin atmospheres survive on hot rocky planets?
-    summary: In my 3D simulations of synchronously rotating rocky planets, stronger rotational effects produce cold, off-equatorial gyres on the nightside. CO₂ can start to condense within these gyres even when the mean nightside temperature stays above the frost point at the relevant CO₂ partial pressure.
+    summary: In my 3D simulations of synchronously rotating rocky planets, stronger rotational effects produce cold, off-equatorial gyres on the nightside. Comparing simulated temperatures with the CO₂ frost point at the relevant partial pressure shows that these gyres can reach condensation conditions even when the mean nightside temperature stays above the frost point.
   evolution:
-    - title: How does the nightside affect magma-ocean cooling?
-      summary: Harrison Nicholls and I co-led a study with Oliver Shorttle and Daniel D. B. Koll that combined 3D circulation simulations, coupled atmosphere–interior models, and analytical theory. For the temperate, synchronously rotating rocky planets with thick, cloud-free atmospheres that we studied, day–night temperature contrasts had little effect on magma-ocean lifetimes or atmospheric volatile inventories at solidification.
+    - title: Can global-mean models capture magma-ocean evolution?
+      status: Submitted to MNRAS
+      summary: >-
+        Harrison Nicholls and I co-led a study with Oliver Shorttle and Daniel D. B. Koll to test the global-mean approximation for magma-ocean evolution.
+        For temperately irradiated, tidally locked Earth-mass planets with thick, cloud-free atmospheres, our 3D simulations showed modest day–night differences in thermal emission.
+        An analytical two-column model suggested that day–night temperature contrasts weaken toward the surface.
+        We varied the thermal resistance between the magma and the surface to estimate how surface temperature contrasts could affect evolution.
+        Greater resistance delayed early mantle cooling and atmospheric water buildup.
+        Across these tests, magma-ocean lifetimes varied by less than 10% and atmospheric volatile inventories at solidification by only a few percent.
+        These results support the use of global-mean models in this regime.
+      publication: /publications/#magma-ocean-evolution
 ---
 Earth shares an origin with Venus and Mars, yet the three planets have very different climates and atmospheres. Rocky worlds around other stars span an even wider range of irradiation, rotation rates, temperatures, and volatile inventories. I use physical models to connect those conditions to atmospheric circulation, observable spectra, and the long-term exchange of energy and volatiles between a planet’s interior, surface, and atmosphere.

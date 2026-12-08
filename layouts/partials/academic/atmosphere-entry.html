@@ -1,0 +1,8 @@
+<button type="button" class="atmo-entry" data-atmo-open hidden>
+  Explore a model atmosphere <span aria-hidden="true">→</span>
+</button>
+<noscript>
+  {{ $poster := resources.Get "atmospheres/ocean-half.webp" | fingerprint }}
+  <p><a href="{{ $poster.RelPermalink }}">View the half-day ocean world</a> ·
+     <a href="{{ site.Data.atmospheres.rocky.paper }}">Model and interpretation</a></p>
+</noscript>

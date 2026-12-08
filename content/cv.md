@@ -27,10 +27,10 @@ September 2018 – June 2022
 ## Research Experience {#research}
 
 Ongoing
-: **Nightside cooling and planetary evolution.** Co-led a study that used 3D circulation simulations, coupled atmosphere–interior models, and analytical theory to assess how day–night temperature contrasts affect magma-ocean cooling. For the temperate, synchronously rotating rocky planets with thick, cloud-free atmospheres that we studied, these contrasts had little effect on solidification timescales.
+: **Nightside cooling and planetary evolution.** Co-led a study combining 3D circulation simulations, coupled atmosphere–interior evolution models, and analytical theory. In a global-mean sensitivity analysis, we varied the thermal resistance between the magma and the surface to perturb their temperature difference as a proxy for day–night surface temperature contrasts. For the temperate, synchronously rotating Earth-mass planets with thick, cloud-free atmospheres that we modeled, magma-ocean lifetimes varied by less than 10% across these tests. [Research summary](/research/#evolution)
 
 Ongoing
-: **Atmospheric stability of ultra-short-period rocky planets.** Used 3D circulation simulations to show how cold nightside gyres can initiate CO₂ condensation on synchronously rotating rocky planets.
+: **Atmospheric stability of ultra-short-period rocky planets.** Used a CO₂ frost-point diagnostic in 3D simulations of synchronously rotating rocky planets to identify cold nightside gyres where CO₂ could condense.
 
 December 2023 – January 2026
 : **Thermal emission from 55 Cancri e.** Developed high-temperature opacities and extended a non-gray 3D circulation model to 55 Cancri e. Compared cloud-free simulations with JWST eclipse spectra to constrain surface pressure and atmospheric composition. [Research summary](/research/55cnce/)
@@ -66,10 +66,14 @@ June 2026
 2024
 : **Ruizhi Zhan**, Daniel D. B. Koll and Feng Ding. [Novel Atmospheric Dynamics Shape the Inner Edge of the Habitable Zone around White Dwarfs](https://doi.org/10.3847/1538-4357/ad54c1). *The Astrophysical Journal*, 971, 125.
 
+### Submitted manuscripts {#submitted-manuscripts}
+
+2026
+: **Ruizhi Zhan**<sup>\*</sup>, Harrison Nicholls<sup>\*</sup>, Oliver Shorttle and Daniel D. B. Koll. Are Planets One-dimensional? Testing the Global-Mean Approximation for Primordial Magma Ocean Evolution. *Submitted to MNRAS.* <sup>\*</sup> Co-first authors.
+
 ### Manuscripts in preparation {#in-preparation}
 
 - **Ruizhi Zhan** and Daniel D. B. Koll. *Hotter Planets, Colder Nightsides: Rotation-Driven Atmospheric Collapse on Ultra-Short-Period Rocky Planets.*
-- **Ruizhi Zhan**, Harrison Nicholls, Oliver Shorttle and Daniel D. B. Koll. *Lifetimes in Lineland: Can Global-Mean Models Capture Magma-Ocean Evolution on Synchronously Rotating Rocky Planets?* Ruizhi Zhan and Harrison Nicholls are co-first authors.
 
 [Full publications list](/publications/)
 

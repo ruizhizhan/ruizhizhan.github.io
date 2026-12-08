@@ -3,6 +3,7 @@
 {{- $style := resources.Get "css/planet-population.css" | minify | fingerprint -}}
 <link rel="stylesheet" href="{{ $style.RelPermalink }}" integrity="{{ $style.Data.Integrity }}">
 <figure class="planet-population not-prose {{ .class }}" data-planet-population>
+  {{- if .atmospheres }}{{ partial "academic/atmosphere-explorer.html" (dict "hasSample" $data) }}{{ end }}
   {{- with $data }}
     {{- $plot := transform.Unmarshal .Content -}}
     {{- $date := time.AsTime $plot.query_date -}}
@@ -13,7 +14,7 @@
                     --planet-panel-top: {{ .top }}%; --planet-panel-bottom: {{ .bottom }}%{{ end }}"{{ with $plot.panel_zoom }}
              data-zoom-x="{{ .x }}" data-zoom-y="{{ .y }}" data-zoom-scale-x="{{ .scale_x }}" data-zoom-scale-y="{{ .scale_y }}"{{ end }}>
       <summary class="planet-population__summary">
-        <span class="planet-population__toggle">Toggle USP zoom</span>
+        <span class="planet-population__toggle">{{ if $.atmospheres }}<span class="planet-population__zoom-in">Zoom to USPs</span><span class="planet-population__zoom-out">Back to all planets</span>{{ else }}Toggle USP zoom{{ end }}</span>
         <span class="planet-population__overview-plot">
           {{ partial "planet-population-image.html" (dict "name" "overview" "alt" "Orbital period versus radius of confirmed exoplanets. The red box marks small ultra-short-period planets.") }}
         </span>
@@ -29,6 +30,7 @@
         {{- end }}
         <span class="planet-population__tooltip" data-planet-tooltip aria-hidden="true" hidden></span>
       </div>
+      {{- if $.atmospheres }}{{ partial "academic/atmosphere-entry.html" . }}{{ end }}
     </details>
     <details class="planet-population__directory">
       <summary>Browse {{ len $plot.points }} small USPs</summary>
@@ -51,6 +53,7 @@
            width="1200" height="862" loading="lazy" decoding="async"
            alt="Orbital period versus radius of confirmed exoplanets, colored by equilibrium temperature. A red box marks small ultra-short-period planets.">
     </a>
+    {{- if $.atmospheres }}{{ partial "academic/atmosphere-entry.html" . }}{{ end }}
     <figcaption><a href="{{ $sourceURL }}">NASA Exoplanet Archive</a>, queried <time datetime="2026-12-01">1 December 2026</time> UTC.</figcaption>
   {{- end }}
 </figure>

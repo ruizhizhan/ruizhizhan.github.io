@@ -7,6 +7,8 @@ params:
   jump:
     - title: Peer-reviewed articles
       id: peer-reviewed
+    - title: Submitted manuscripts
+      id: submitted-manuscripts
     - title: In preparation
       id: in-preparation
 ---
@@ -27,15 +29,20 @@ params:
 
 [Journal](https://doi.org/10.3847/1538-4357/ad54c1) · [arXiv](https://arxiv.org/abs/2406.03189) · [Research summary](/research/wd_hz/)
 
+## Submitted manuscripts {#submitted-manuscripts}
+
+### Are Planets One-dimensional? Testing the Global-Mean Approximation for Primordial Magma Ocean Evolution {#magma-ocean-evolution}
+
+**Zhan R.**<sup>\*</sup>, H. Nicholls<sup>\*</sup>, O. Shorttle, and D. D. B. Koll (2026)<br>
+*Submitted to MNRAS.*<br>
+<sup>\*</sup> Co-first authors.
+
+[Research summary](/research/#evolution)
+
 ## In preparation {#in-preparation}
 
 ### Hotter Planets, Colder Nightsides: Rotation-Driven Atmospheric Collapse on Ultra-Short-Period Rocky Planets
 
 **Zhan R.** and D. D. B. Koll
-
-### Lifetimes in Lineland: Can Global-Mean Models Capture Magma-Ocean Evolution on Synchronously Rotating Rocky Planets?
-
-**Zhan R.**<sup>\*</sup>, H. Nicholls<sup>\*</sup>, O. Shorttle, and D. D. B. Koll<br>
-<sup>\*</sup> Co-first authors.
 
 [Google Scholar](https://scholar.google.com/citations?user=qaMKt4MAAAAJ&hl=zh-CN)

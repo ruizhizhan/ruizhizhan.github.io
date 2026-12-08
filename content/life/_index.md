@@ -17,7 +17,7 @@ params:
   photography:
     title: Photography
     body: |
-      My visual diary. Armed with my Canon camera, this is where I document everyday moments and try to capture the fleeting beauty of life as it unfolds.
+      My visual diary. With my Canon camera, I try to capture the fleeting beauty of everyday life.
 
       Learning how a camera works also counts as learning how telescopes observe the universe 😊
 cascade:

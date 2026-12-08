@@ -1,7 +1,7 @@
 ---
 title: (PhD course) Numerical Weather Report
 date: 2023-09-01
-summary: How do Earth climate numerical models work? 
+summary: How do numerical models of Earth’s climate work?
 url_pdf: "NWR.pdf"
 
 image:

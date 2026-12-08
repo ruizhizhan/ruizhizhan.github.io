@@ -41,11 +41,16 @@
 
     <section class="academic-evolution" id="evolution" aria-labelledby="evolution-title">
       <h2 id="evolution-title">Planetary evolution</h2>
-      <p class="academic-label">Work in progress</p>
       {{ range .Params.evolution }}
         <article>
+          {{ with .status }}<p class="academic-label">{{ . }}</p>{{ end }}
           <h3>{{ .title }}</h3>
           <p>{{ .summary }}</p>
+          {{ with .publication }}
+            <ul class="academic-link-list" aria-label="Project links">
+              <li><a href="{{ . | relURL }}">Publication entry</a></li>
+            </ul>
+          {{ end }}
         </article>
       {{ end }}
     </section>

@@ -28,17 +28,17 @@ Rocky exoplanets with ultra-short orbital periods are ideal targets for observat
 
 {{< planet-population >}}
 
-Despite extensive observations, most current interpretations predominantly relied on 1D models with non-self-consistent heat redistribution or oversimplified 3D models with unrealistic radiative transfer. However, few 3D models with realistic radiative transfer have been applied to these hot (non-habitable) rocky exoplanets, mainly due to the incompatibility of standard GCM radiative transfer codes with the extremely high temperatures.
+Earlier interpretations of the 55 Cancri e eclipse spectra used 1D models that prescribed heat redistribution. To simulate the planet’s circulation and thermal emission together, we extended the radiative transfer to the temperatures expected in its atmosphere.
 
 {{< figure src="/images/line_profile.png" caption="Gaussian and Lorentzian profiles used to describe absorption-line broadening. The Doppler half-width at half-maximum &alpha;<sub>G</sub> scales with the square root of temperature. The Lorentzian half-width at half-maximum &gamma;<sub>L</sub> depends on pressure and temperature. [HITRAN definitions](https://hitran.org/docs/definitions-and-units/)" width="95%" >}}
 
-## We start from absorption line dataset...
+## From molecular line lists to model opacities {#we-start-from-absorption-line-dataset}
 
 To model hot rocky planets self-consistently, we build a non-gray GCM framework that can operate at temperatures far above those usually assumed in terrestrial climate models. The pipeline builds opacity tables from high-temperature molecular line lists, validates correlated-k coefficients against line-by-line calculations, and couples the results to three-dimensional general circulation models.
 
 First, we use high-temperature molecular line lists from the [ExoMol](https://www.exomol.com) database. With [ExoCross](https://exocross.readthedocs.io/en/latest/), we calculate absorption cross sections over the pressure-temperature range relevant for hot secondary atmospheres, including conditions expected on lava worlds.
 
-Second, we convert these cross sections into custom correlated-k coefficients. The correlated-k method compresses line-by-line opacity information into a form that can be used efficiently inside a GCM while retaining realistic spectral behavior. We validate the resulting coefficients against line-by-line radiative-transfer calculations with [PyRADS](https://github.com/danielkoll/PyRADS).
+Second, we convert these cross sections into custom correlated-k coefficients. The correlated-k method compresses line-by-line opacity information into a form that can be used efficiently inside a GCM while retaining realistic spectral behavior. We validate the resulting coefficients against line-by-line radiative-transfer calculations with [PyRADS](https://github.com/danielkoll/PyRADS). [Line-by-line comparison (Appendix A.3)](https://arxiv.org/html/2606.12116v1#A1.SS3)
 
 Finally, we run three-dimensional simulations with [Isca](https://execlim.github.io/Isca/) coupled to [SOCRATES](https://code.metoffice.gov.uk/trac/socrates). This setup allows us to predict circulation, day-night heat transport, thermal emission, and phase-curve behavior for hot rocky planets with thin secondary atmospheres.
 

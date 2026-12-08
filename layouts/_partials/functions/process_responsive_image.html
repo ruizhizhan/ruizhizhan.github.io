@@ -1,0 +1,48 @@
+{{- /* Match HugoBlox's image helper interface for page covers, cards, and embeds. */ -}}
+{{- $image := .image -}}
+{{- $widths := .sizes | default (slice 320 480 768 1024 1366 1920 2560) -}}
+{{- $mode := .mode | default "fit" -}}
+{{- $responsive := eq $mode "responsive" -}}
+{{- $variants := slice -}}
+
+{{- if in (slice "jpeg" "png" "webp") $image.MediaType.SubType -}}
+  {{- $quality := "" -}}
+  {{- with .quality -}}
+    {{- $quality = printf " q%d" . -}}
+  {{- end -}}
+  {{- $aspectRatio := .aspect_ratio -}}
+  {{- $anchor := .anchor | default "smart" -}}
+
+  {{- range $width := $widths -}}
+    {{- if and (le $width $image.Width) (or (not $responsive) (gt $width 0)) -}}
+      {{- if $responsive -}}
+        {{- /* Hugo 0.153.x can fail to decode a cached intermediate WebP. Encode each size from the supplied image. */ -}}
+        {{- $variants = $variants | append ($image.Resize (printf "%dx webp" $width)) -}}
+      {{- else -}}
+        {{- $spec := printf "resize %dx webp%s" $width $quality -}}
+        {{- if and (eq $mode "fill") $aspectRatio -}}
+          {{- $ratio := split $aspectRatio ":" -}}
+          {{- $height := int (div (mul $width (int (index $ratio 1))) (int (index $ratio 0))) -}}
+          {{- $spec = printf "fill %dx%d webp%s %s" $width $height $quality $anchor -}}
+        {{- end -}}
+        {{- $variants = $variants | append ($image.Process $spec) -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+
+  {{- if $responsive -}}
+    {{- $variants = $variants | append ($image.Process "webp") -}}
+  {{- end -}}
+{{- else -}}
+  {{- $variants = slice $image -}}
+{{- end -}}
+
+{{- $srcset := slice -}}
+{{- range $variants -}}
+  {{- $srcset = $srcset | append (printf "%s %dw" .RelPermalink .Width) -}}
+{{- end -}}
+{{- $fallback := "" -}}
+{{- if $variants -}}
+  {{- $fallback = index $variants 0 -}}
+{{- end -}}
+{{- return (dict "srcset" (delimit $srcset ", ") "fallback" $fallback "sizes" $variants) -}}

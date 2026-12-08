@@ -1,0 +1,87 @@
+{{- $record := resources.Get "atmospheres/provenance.json" -}}
+{{- $data := transform.Unmarshal $record.Content -}}
+{{- $families := slice "rocky" "giant" -}}
+{{- if .standalone }}{{ $families = slice "rocky" }}{{ end -}}
+{{- $rock := site.Data.atmospheres.rocky -}}
+{{- $initial := index (where $rock.cases "id" "ocean-half") 0 -}}
+{{- $poster := resources.Get "atmospheres/ocean-half.webp" | fingerprint -}}
+<div class="atmo not-prose" data-atmo-explorer {{ if not .standalone }}hidden{{ end }} role="region"
+     aria-label="{{ if .standalone }}White dwarf planet circulation{{ else }}Model atmospheres{{ end }}"
+     data-camera="{{ delimit $data.camera_lon_lat_deg "," }}" data-fps="{{ $data.fps }}" data-tail="{{ $data.tail_samples }}"
+     data-wind-colors="{{ delimit $data.wind_colors "," }}">
+  {{ if not .standalone }}
+    <div class="atmo__topline">
+      <button type="button" class="atmo__back" data-atmo-back>← Back to {{ if .hasSample }}USP sample{{ else }}planet chart{{ end }}</button>
+      <div class="atmo__families" role="group" aria-label="Planet model">
+        {{ range $key := $families }}
+          <button type="button" data-family="{{ $key }}" aria-pressed="{{ eq $key "rocky" }}">{{ (index site.Data.atmospheres $key).name }}</button>
+        {{ end }}
+      </div>
+    </div>
+  {{ end }}
+  <div class="atmo__frame">
+    <img data-atmo-image width="864" height="544" decoding="async" loading="lazy"
+         {{ if .standalone }}src="{{ $poster.RelPermalink }}"{{ end }} alt="Surface temperature and near-surface winds on the half-day ocean world, with warm bands in both midlatitudes.">
+    <div class="atmo__sphere" data-atmo-sphere hidden tabindex="0" role="group" aria-label="Atmosphere globe. Drag or use the arrow keys to turn.">
+      <canvas data-surface aria-hidden="true" width="1" height="1"></canvas><canvas data-winds aria-hidden="true" width="1" height="1"></canvas>
+      <i class="atmo__substellar" data-substellar aria-hidden="true" hidden></i>
+    </div>
+    <span class="atmo__field" data-atmo-field>{{ $rock.field }}</span>
+    <span class="atmo__hint" data-atmo-hint hidden>Drag to rotate</span>
+    <span class="atmo__star" data-atmo-star><i aria-hidden="true"></i> <span data-star-label>Substellar point</span></span>
+    <button type="button" class="atmo__motion" data-atmo-motion aria-label="Pause winds" hidden></button>
+  </div>
+  <div class="atmo__legend">
+    <span data-atmo-legend-label>{{ $rock.winds }}</span>
+    <span class="atmo__scale"><span data-atmo-min>{{ index $data.families.rocky.temperature_limits 0 }}</span><i data-atmo-gradient aria-hidden="true" style="background:linear-gradient(90deg, {{ delimit $data.families.rocky.temperature_colors "," | safeCSS }})"></i><span data-atmo-max>{{ index $data.families.rocky.temperature_limits 1 }} K</span></span>
+  </div>
+  {{ range $key := $families }}
+    {{ $family := index site.Data.atmospheres $key }}
+    {{ $product := index $data.families $key }}
+    <div class="atmo__periods" data-periods="{{ $key }}" hidden role="group" aria-label="Rotation period in days"
+         data-name="{{ $family.name }}" data-field="{{ $family.field }}" data-winds="{{ $family.winds }}"
+         data-colors="{{ delimit $product.temperature_colors "," }}" data-min="{{ index $product.temperature_limits 0 }}"
+         data-max="{{ index $product.temperature_limits 1 }}" data-wind-max="{{ $product.wind_limit }}" data-wind-unit="{{ $product.wind_unit }}">
+      <span>Rotation period</span>
+      {{ range $family.cases }}
+        {{ $base := printf "atmospheres/%s" .id }}
+        {{ $still := resources.Get (printf "%s.webp" $base) | fingerprint }}
+        {{ $texture := resources.Get (printf "%s-map.webp" $base) | fingerprint }}
+        {{ $tracks := resources.Get (printf "%s-wind.bin" $base) | fingerprint }}
+        {{ $section := resources.Get (printf "%s-section.webp" $base) | fingerprint }}
+        <button type="button" data-case="{{ .id }}" aria-pressed="{{ eq .id $initial.id }}"
+                data-poster="{{ $still.RelPermalink }}" data-map="{{ $texture.RelPermalink }}" data-tracks="{{ $tracks.RelPermalink }}" data-section="{{ $section.RelPermalink }}"
+                {{ if eq .id $initial.id }}{{ with resources.Get "atmospheres/ocean-half-cloud-map.webp" | fingerprint }}data-cloud="{{ .RelPermalink }}"{{ end }}{{ end }}
+                data-globe-caption="{{ .globe }}" data-inside-caption="{{ .inside }}">{{ .period }}</button>
+      {{ end }}
+    </div>
+  {{ end }}
+  <p class="atmo__caption" data-atmo-caption>{{ $initial.globe }}</p>
+  <div class="atmo__actions" data-atmo-actions hidden>
+    <button type="button" data-atmo-sequence>Pause sequence</button>
+    <button type="button" data-atmo-inside aria-pressed="false">Look inside</button>
+    <button type="button" class="atmo__reset" data-atmo-reset hidden title="Return to the opening viewpoint">Reset view</button>
+  </div>
+  <small class="atmo__fallback" data-atmo-fallback hidden>Interactive view unavailable. Showing the model preview.</small>
+  {{ if .standalone }}
+    {{ $inside := resources.Get "atmospheres/ocean-half-section.webp" | fingerprint }}
+    <noscript><p><a href="{{ $inside.RelPermalink }}">View the half-day wind section</a></p></noscript>
+  {{ end }}
+  <details class="atmo__sources">
+    <summary>Model and sources</summary>
+    <p>Each period represents a separate synchronously rotating model. The circle marks the point directly beneath the star. The dashed curve separates day from night. Wind streaks follow the time-averaged flow.</p>
+    {{ range $key := $families }}
+      {{ $family := index site.Data.atmospheres $key }}
+      <div data-sources="{{ $key }}" {{ if ne $key "rocky" }}hidden{{ end }}>
+        <p>{{ $family.model }}</p>
+        {{ if eq $key "rocky" }}
+          <p>The globe shows ocean surface temperature and winds from the lowest atmospheric level. The cloud view shows the modeled total cloud fraction. At 20, 10 and 1.96 days the models illustrate the slow, Rhines and rapid rotation regimes. <a href="https://doi.org/10.3847/1538-4357/aa9f1f">Haqq-Misra et al. (2018)</a></p>
+        {{ else }}
+          <p>The globe and the dashed horizontal line in the section sample 115.42 mbar. Jet width is the latitude span over which the mean wind exceeds half its equatorial value. Day–night heating excites planetary waves that can maintain an eastward jet. <a href="https://doi.org/10.1088/0004-637X/738/1/71">Showman &amp; Polvani (2011)</a></p>
+        {{ end }}
+        <p>Rendered from the model fields of <a href="{{ $family.paper }}">{{ $family.source }}</a>. <a href="{{ $family.dataset }}">Dataset</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
+      </div>
+    {{ end }}
+    <p>The section averages the east–west wind around each latitude. The solid contour marks zero wind. Positive values point east, and lower pressures are higher in the atmosphere. An orbit brings different longitudes into view, and different infrared wavelengths can probe different pressures. <a href="{{ ($record | fingerprint).RelPermalink }}">Rendering parameters and input checksums</a></p>
+  </details>
+</div>

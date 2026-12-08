@@ -3,8 +3,9 @@ title: "First Paper Published: Novel Atmospheric Dynamics on White Dwarf Planets
 date: 2024-08-01
 # 将你的详细描述放入 summary，这样会在列表中直接显示
 summary: >-
-  My very first paper was published in the Astrophysical Journal. 
-  We used the ExoCAM GCM to find that tidally locked planets around white dwarfs exhibit a novel "bat rotation" regime, expanding the habitable zone by ∼50%.
+  Combining our modeled inner edge with a published 1D outer edge gave a habitable zone about 50% wider in incident stellar flux than earlier 1D estimates.
+  We used ExoCAM to identify a “bat rotation” regime in simulations of tidally locked planets around white dwarfs.
+  My very first paper was published in the Astrophysical Journal.
 
 # 这里可以放论文链接按钮
 links:

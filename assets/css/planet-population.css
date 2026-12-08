@@ -66,6 +66,15 @@ html.dark .planet-population .planet-population__chart--fallback {
   display: none;
 }
 
+.planet-population__zoom-out,
+.planet-population__view[open] .planet-population__zoom-in {
+  display: none;
+}
+
+.planet-population__view[open] .planet-population__zoom-out {
+  display: inline;
+}
+
 .planet-population__view[open] > .planet-population__summary {
   cursor: zoom-out;
 }

@@ -7,6 +7,7 @@
   --academic-line: #dcd6d7;
   --academic-display: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
   --academic-sans: system-ui, -apple-system, "Segoe UI", sans-serif;
+  --academic-name-font: "Avenir Next", Avenir, var(--academic-sans);
   --academic-gutter: clamp(1.25rem, 4vw, 3rem);
   --academic-width: 70rem;
 }
@@ -37,7 +38,7 @@ html.dark {
 
 #site-header .navbar-brand {
   color: var(--academic-ink);
-  font: 600 1.38rem/1 var(--academic-display);
+  font: 600 1.38rem/1 var(--academic-name-font);
   white-space: nowrap;
 }
 
@@ -212,7 +213,7 @@ html.dark {
 
 .academic-name {
   color: #fff;
-  font: 550 calc(var(--academic-profile-text) + 0.425rem)/1.15 var(--academic-display);
+  font: 550 calc(var(--academic-profile-text) + 0.425rem)/1.15 var(--academic-name-font);
   letter-spacing: -0.02em;
 }
 

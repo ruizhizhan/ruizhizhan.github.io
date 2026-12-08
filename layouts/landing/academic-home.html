@@ -61,7 +61,7 @@
     <div class="academic-wrap academic-interests">
       <h2 id="interests-title">Research interests</h2>
       <div class="academic-interest-plate">
-        {{ partial "academic/population-figure.html" . }}
+        {{ partial "planet-population.html" (dict "class" "academic-figure" "atmospheres" true) }}
         {{ range $research.Params.topics }}
           <article class="academic-interest-note">
             <h3><a href="{{ $research.RelPermalink }}#{{ .anchor }}">{{ .title }}</a></h3>

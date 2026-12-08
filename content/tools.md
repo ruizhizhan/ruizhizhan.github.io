@@ -15,7 +15,7 @@ params:
 
 ### SocSpecGen and the non-gray GCM pipeline
 
-I led the development of a high-temperature opacity workflow for 55 Cancri e and implemented it in Isca–SOCRATES. The workflow starts from molecular line lists, checks correlated-k coefficients against line-by-line radiative transfer, and uses those coefficients in three-dimensional climate simulations.
+I led the development of a high-temperature opacity workflow for 55 Cancri e and implemented it in Isca–SOCRATES. The workflow starts from molecular line lists, checks correlated-k coefficients against line-by-line radiative transfer, and uses those coefficients in three-dimensional climate simulations. [Line-by-line comparison (Appendix A.3)](https://arxiv.org/html/2606.12116v1#A1.SS3)
 
 [SocSpecGen](https://github.com/ruizhizhan/SocSpecGen) is my open-source Python toolkit for building custom SOCRATES spectral files. It prepares stellar spectra and assembles molecular opacity, ultraviolet absorption, and collision-induced absorption data for shortwave and longwave radiative transfer.
 
@@ -39,5 +39,5 @@ I led the development of a high-temperature opacity workflow for 55 Cancri e and
 
 ### Coupled planetary evolution
 
-- [PROTEUS](https://proteus-framework.org/) is a modular framework for simulating the coupled evolution of rocky planet interiors and atmospheres. I use it to investigate magma-ocean cooling and day–night atmospheric contrasts.
+- [PROTEUS](https://proteus-framework.org/) is a modular framework for simulating the coupled evolution of rocky planet interiors and atmospheres. In our magma-ocean study, I used PROTEUS to model long-term cooling and test its sensitivity to magma-to-surface thermal resistance. I used Isca to simulate day–night atmospheric circulation at four stages of each evolution track.
 - [AGNI](https://github.com/nichollsh/AGNI) is a radiative–convective model for rocky planet atmospheres. I maintain a [working fork](https://github.com/ruizhizhan/AGNI) for my research.

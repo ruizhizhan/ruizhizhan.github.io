@@ -1,0 +1,33 @@
+{
+  "rocky": {
+    "name": "Rocky planet",
+    "field": "Surface temperature",
+    "winds": "Near-surface wind",
+    "paper": "https://doi.org/10.3847/1538-4357/ad54c1",
+    "dataset": "https://doi.org/10.5281/zenodo.11242931",
+    "archive": "Figure1-3_7,9,11.zip",
+    "source": "Zhan, Koll & Ding (2024)",
+    "model": "An Earth-sized ocean world with an N₂–H₂O atmosphere. These ExoCAM experiments hold irradiation at 2.12 times Earth’s and use the same 10,000 K white dwarf spectrum while varying the synchronous rotation period.",
+    "cases": [
+      {"id": "ocean-20", "period": "20 d", "file": "10000K_2.12fl_P20d.nc", "globe": "At slow rotation, the main temperature contrast runs from day to night. Near the surface, winds converge on the hemisphere facing the star.", "inside": "The east–west winds are weak across much of the lower atmosphere. The large day–night circulation is more apparent in the globe view."},
+      {"id": "ocean-10", "period": "10 d", "file": "10000K_2.12fl_P10d.nc", "globe": "The dayside is still warmer than the nightside. The winds are starting to organize into east–west bands.", "inside": "Eastward winds extend above the lower atmosphere. Their strength varies with both latitude and pressure."},
+      {"id": "ocean-2", "period": "1.96 d", "file": "10000K_2.12fl_P1.96d.nc", "globe": "Warm surface bands extend around the planet. At this rotation rate the equatorial region remains warm.", "inside": "Two eastward jets peak in the midlatitudes. The mean equatorial wind also flows east through much of the troposphere."},
+      {"id": "ocean-half", "period": "0.5 d", "file": "10000K_2.12fl_P0.5d.nc", "globe": "In the bat rotation regime, the ocean is warmest in two midlatitude bands. Look inside to see how the equatorial wind reverses with height.", "inside": "Over the equator, a shallow eastward flow near the surface gives way to westward winds aloft. A single surface map hides this reversal."}
+    ]
+  },
+  "giant": {
+    "name": "Hot Jupiter",
+    "field": "Temperature at 115 mbar",
+    "winds": "Wind at 115 mbar",
+    "paper": "https://doi.org/10.1093/mnras/stae984",
+    "dataset": "https://doi.org/10.5281/zenodo.10960010",
+    "archive": "GCM_GRID_V2.zip",
+    "source": "Roth, Parmentier & Hammond (2024)",
+    "model": "Three hydrogen-rich SPARC/MITgcm atmospheres at an equilibrium temperature of 1,600 K, with the same gravity, solar metallicity, no TiO/VO opacity and no Rayleigh drag. The displayed periods are rounded for the F6, G0 and K2 stellar tracks, whose incident spectra also differ.",
+    "cases": [
+      {"id": "giant-slow", "period": "5.65 d", "file": "PTprofiles-Teq_1600-LogMet_0.0-LogDrag_0-Mstar_1.5-Rp_1.3-logG_1.3-TiOVO_false.dat", "globe": "A broad eastward jet crosses the equator. It carries heat east of the substellar point on the dayside.", "inside": "At 115 mbar the jet spans about 49° of latitude at half its equatorial speed. The wind pattern changes with depth."},
+      {"id": "giant-classic", "period": "2.53 d", "file": "PTprofiles-Teq_1600-LogMet_0.0-LogDrag_0-Mstar_1.1-Rp_1.3-logG_1.3-TiOVO_false.dat", "globe": "The warm dayside region extends east of the substellar point. The equatorial jet occupies a narrower latitude band than in the 5.65-day model.", "inside": "At 115 mbar the eastward jet spans about 37° at half its equatorial speed. Its core extends across several pressure levels."},
+      {"id": "giant-fast", "period": "0.93 d", "file": "PTprofiles-Teq_1600-LogMet_0.0-LogDrag_0-Mstar_0.8-Rp_1.3-logG_1.3-TiOVO_false.dat", "globe": "The fastest of these three models has the narrowest equatorial jet. Drag across the limb to follow the eastward flow onto the nightside.", "inside": "At 115 mbar the eastward jet spans about 28° at half its equatorial speed. Compare its width with the slower cases."}
+    ]
+  }
+}

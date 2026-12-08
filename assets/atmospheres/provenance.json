@@ -1,0 +1,205 @@
+{
+  "command": "python scripts/render_atmospheres.py --inputs <extracted-model-directory>",
+  "git_revision": "ca7b830286fd62c03d9bbbbd5881151c13606fd5",
+  "source_sha256": {
+    "render_atmospheres.py": "d80d69de7d333f2e6fe9f0157d1dd295f414255dc8bbc8002fbeaee84dbfa516",
+    "atmosphere_globe.py": "00258b6f3dff81d8d1becfdb283b449fa7463dda2fa9f399bd46b22a8d574aeb",
+    "atmospheres.json": "59e4487320d28f0b9b1cb9a5a9ebf68f861715caaf60f719dbddd3cc75ef0d61"
+  },
+  "software": {
+    "numpy": "1.26.4",
+    "netCDF4": "1.6.0",
+    "Pillow": "9.2.0",
+    "matplotlib": "3.9.0"
+  },
+  "camera_lon_lat_deg": [
+    54,
+    9
+  ],
+  "tracer_seed": 24317,
+  "fps": 24,
+  "tail_samples": 12,
+  "texture_size": [
+    1024,
+    512
+  ],
+  "coordinates": "Planet-fixed. X points to the star, Y is 90 degrees east, Z is north.",
+  "texture": "Equirectangular pixel centers, west to east and north to south. Bilinear model sampling with periodic longitude and clamped polar rows.",
+  "tracks": "Spherical midpoint integration of eastward and northward model winds. Little-endian uint16 track and sample counts, then int16 XYZ divided by 32767, in track/sample/component order.",
+  "wind_colors": [
+    "#335d8d",
+    "#79a8bb",
+    "#d8d6c6",
+    "#cf8970",
+    "#963e39"
+  ],
+  "families": {
+    "rocky": {
+      "dataset": "https://doi.org/10.5281/zenodo.11242931",
+      "archive": "Figure1-3_7,9,11.zip",
+      "temperature_limits": [
+        190,
+        330
+      ],
+      "temperature_colors": [
+        "#142439",
+        "#203b55",
+        "#31556d",
+        "#487382",
+        "#679396",
+        "#ad806d",
+        "#e49a57",
+        "#ffe6a2"
+      ],
+      "wind_limit": 100,
+      "wind_unit": "m/s",
+      "radius_m": 6371000,
+      "model_seconds_per_screen_second": 129600,
+      "cases": {
+        "ocean-20": {
+          "native_substellar_longitude_deg_east": 180,
+          "near_surface_model_level": 40,
+          "equatorial_zonal_wind_m_s": {
+            "near_300_mbar": 14.94,
+            "near_850_mbar": 5.46
+          },
+          "file": "10000K_2.12fl_P20d.nc",
+          "sha256": "b431f8466e87094334a8cb4d44feee6c3aed7cdf153de7df0ed4d4e098e9766e",
+          "hottest_cell_lon_lat_deg": [
+            10.0,
+            -2.0
+          ],
+          "map_range_K": [
+            203.81,
+            309.54
+          ]
+        },
+        "ocean-10": {
+          "native_substellar_longitude_deg_east": 180,
+          "near_surface_model_level": 40,
+          "equatorial_zonal_wind_m_s": {
+            "near_300_mbar": 28.36,
+            "near_850_mbar": 8.12
+          },
+          "file": "10000K_2.12fl_P10d.nc",
+          "sha256": "7c84feb69a575e53c6d21a4305117398ebc0c72e640ab655f9b4e32322a42cf0",
+          "hottest_cell_lon_lat_deg": [
+            5.0,
+            2.0
+          ],
+          "map_range_K": [
+            191.05,
+            308.85
+          ]
+        },
+        "ocean-2": {
+          "native_substellar_longitude_deg_east": 180,
+          "near_surface_model_level": 40,
+          "equatorial_zonal_wind_m_s": {
+            "near_300_mbar": 38.75,
+            "near_850_mbar": 3.77
+          },
+          "file": "10000K_2.12fl_P1.96d.nc",
+          "sha256": "4f63068d9c9a54a711c5b2d5691889e6f4547c575933264781d5f8bcda8342ec",
+          "hottest_cell_lon_lat_deg": [
+            0.0,
+            14.0
+          ],
+          "map_range_K": [
+            249.81,
+            327.87
+          ]
+        },
+        "ocean-half": {
+          "native_substellar_longitude_deg_east": 180,
+          "near_surface_model_level": 40,
+          "equatorial_zonal_wind_m_s": {
+            "near_300_mbar": -41.53,
+            "near_850_mbar": 6.59
+          },
+          "file": "10000K_2.12fl_P0.5d.nc",
+          "sha256": "e87fcf640842cbaeada7e031665e8416e8568e26ecf3951ce8dfe89ed32dc2a6",
+          "hottest_cell_lon_lat_deg": [
+            -15.0,
+            38.0
+          ],
+          "map_range_K": [
+            258.97,
+            325.63
+          ]
+        }
+      }
+    },
+    "giant": {
+      "dataset": "https://doi.org/10.5281/zenodo.10960010",
+      "archive": "GCM_GRID_V2.zip",
+      "temperature_limits": [
+        1000,
+        2100
+      ],
+      "temperature_colors": [
+        "#191d33",
+        "#44334e",
+        "#794458",
+        "#ac5851",
+        "#d78455",
+        "#f3b56f",
+        "#ffe3a8"
+      ],
+      "wind_limit": 7,
+      "wind_unit": "km/s",
+      "radius_m": 92939600.0,
+      "model_seconds_per_screen_second": 7200,
+      "cases": {
+        "giant-slow": {
+          "native_substellar_longitude_deg_east": 0,
+          "map_pressure_mbar": 115.42,
+          "half_speed_jet_width_deg": 49.28,
+          "equatorial_zonal_wind_m_s": 3912.98,
+          "file": "PTprofiles-Teq_1600-LogMet_0.0-LogDrag_0-Mstar_1.5-Rp_1.3-logG_1.3-TiOVO_false.dat",
+          "sha256": "acd5240c0d0095bc3b2c324ab7011c2b4809c7914ca7088b4d333ba0441e88f3",
+          "hottest_cell_lon_lat_deg": [
+            30.938,
+            -2.8125
+          ],
+          "map_range_K": [
+            1158.1,
+            1993.8
+          ]
+        },
+        "giant-classic": {
+          "native_substellar_longitude_deg_east": 0,
+          "map_pressure_mbar": 115.42,
+          "half_speed_jet_width_deg": 36.71,
+          "equatorial_zonal_wind_m_s": 5523.91,
+          "file": "PTprofiles-Teq_1600-LogMet_0.0-LogDrag_0-Mstar_1.1-Rp_1.3-logG_1.3-TiOVO_false.dat",
+          "sha256": "b5e828f1cdf6c91ec2ea9e33b52b4410783e7eb4ead728ee90fcaca05a2af762",
+          "hottest_cell_lon_lat_deg": [
+            36.562,
+            -2.8125
+          ],
+          "map_range_K": [
+            1104.9,
+            2029.7
+          ]
+        },
+        "giant-fast": {
+          "native_substellar_longitude_deg_east": 0,
+          "map_pressure_mbar": 115.42,
+          "half_speed_jet_width_deg": 28.05,
+          "equatorial_zonal_wind_m_s": 5872.55,
+          "file": "PTprofiles-Teq_1600-LogMet_0.0-LogDrag_0-Mstar_0.8-Rp_1.3-logG_1.3-TiOVO_false.dat",
+          "sha256": "785850e39ca80309208b9900163148aa84570fd7655584a6e8db80080aa87db7",
+          "hottest_cell_lon_lat_deg": [
+            25.312,
+            30.938
+          ],
+          "map_range_K": [
+            1007.4,
+            2082.3
+          ]
+        }
+      }
+    }
+  }
+}

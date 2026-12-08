@@ -1,3 +1,8 @@
+{{- if eq .project.visual "white-dwarf-globe" -}}
+<figure class="academic-figure atmo-project">
+  {{ partial "academic/atmosphere-explorer.html" (dict "standalone" true) }}
+</figure>
+{{- else -}}
 {{- $original := resources.Get (printf "science/%s" .project.figure) -}}
 {{- $name := replaceRE `\.[^.]+$` "" .project.figure -}}
 {{- $light := resources.Get (printf "research-figures/%s.webp" $name) -}}
@@ -13,3 +18,4 @@
   </a>
   <figcaption>{{ .project.caption }}</figcaption>
 </figure>
+{{- end -}}
