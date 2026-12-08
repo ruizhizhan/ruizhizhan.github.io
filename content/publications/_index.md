@@ -37,7 +37,7 @@ params:
 *Submitted to MNRAS.*<br>
 <sup>\*</sup> Co-first authors.
 
-[Research summary](/research/#evolution)
+[arXiv](https://arxiv.org/abs/2612.10923) · [Research summary](/research/#evolution)
 
 ## In preparation {#in-preparation}
 

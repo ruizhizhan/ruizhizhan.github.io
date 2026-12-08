@@ -69,7 +69,7 @@ June 2026
 ### Submitted manuscripts {#submitted-manuscripts}
 
 2026
-: **Ruizhi Zhan**<sup>\*</sup>, Harrison Nicholls<sup>\*</sup>, Oliver Shorttle and Daniel D. B. Koll. Are Planets One-dimensional? Testing the Global-Mean Approximation for Primordial Magma Ocean Evolution. *Submitted to MNRAS.* <sup>\*</sup> Co-first authors.
+: **Ruizhi Zhan**<sup>\*</sup>, Harrison Nicholls<sup>\*</sup>, Oliver Shorttle and Daniel D. B. Koll. Are Planets One-dimensional? Testing the Global-Mean Approximation for Primordial Magma Ocean Evolution. *Submitted to MNRAS.* [arXiv:2612.10923](https://arxiv.org/abs/2612.10923). <sup>\*</sup> Co-first authors.
 
 ### Manuscripts in preparation {#in-preparation}
 
