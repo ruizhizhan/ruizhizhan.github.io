@@ -483,6 +483,16 @@ html.dark {
   border: 0;
 }
 
+.academic-figure--spectrum img {
+  color-scheme: light;
+  background: transparent;
+  border: 0;
+}
+
+html.dark .academic-figure--spectrum img {
+  color-scheme: dark;
+}
+
 .academic-figure--themed .academic-figure-dark,
 html.dark .academic-figure--themed .academic-figure-light {
   display: none;

@@ -24,6 +24,7 @@ params:
       detail: The model accounts for day–night heat transport and wavelength-dependent radiative transfer. The simulated atmospheric dynamics produced less secondary-eclipse variability than observed. This raises questions about what drives the variability and how the planet could sustain a thick atmosphere.
       page: /research/55cnce
       figure: GCMfit.png
+      highlight_figure: 55cnce-spectrum.svg
       alt: Model thermal emission spectra of 55 Cancri e plotted against JWST eclipse measurements.
       caption: Simulated thermal emission from 55 Cancri e compared with JWST observations.
       links:
