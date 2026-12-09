@@ -47,7 +47,7 @@ I developed high-temperature correlated-k opacity tables to extend our [non-gray
 
 {{< project-figure >}}
 
-The NIRCam eclipse depths are relative. We show them with a mean depth of 62 ppm, as in the paper. [NIRCam reduction](https://doi.org/10.1051/0004-6361/202554062) · [Full paper figure with fit statistics](/images/GCMfit.png)
+The NIRCam eclipse depths are relative. We show them with a mean depth of 62 ppm, as in the paper. [NIRCam reduction](https://doi.org/10.1051/0004-6361/202554062) · [Full paper figure with fit statistics](https://arxiv.org/html/2606.12116v1#S3.F2)
 
 Among the cloud-free atmospheric scenarios we tested, the combined NIRCam and MIRI spectra favored models with surface pressures of at least 10 bar and CO<sub>2</sub> volume mixing ratios of at least 1%. In the best-fitting simulations, day–night heat redistribution and strong mid-infrared opacity both contributed to the low dayside brightness in the MIRI band. The model comparison disfavors the thinner and CO<sub>2</sub>-poor scenarios considered in earlier 1D analyses. [Hu et al. 2024](https://doi.org/10.1038/s41586-024-07432-x) · [Zilinskas et al. 2025](https://doi.org/10.1051/0004-6361/202554062)
 

@@ -8,7 +8,7 @@
   <a href="{{ $spectrum.RelPermalink }}" aria-label="Open the full-size spectrum of {{ .project.index_title }}">
     <img src="{{ $spectrum.RelPermalink }}" width="720" height="495" alt="{{ .project.alt }}" loading="lazy" decoding="async">
   </a>
-  <figcaption>{{ .project.caption }} <a href="{{ .project.figure_data }}">GCM spectra</a></figcaption>
+  <figcaption>{{ .project.caption }}{{ with .project.figure_credit }} Adapted from <a href="{{ .url }}">{{ .text }}</a>.{{ end }}</figcaption>
 </figure>
 {{- else -}}
 {{- $original := resources.Get (printf "science/%s" .project.figure) -}}

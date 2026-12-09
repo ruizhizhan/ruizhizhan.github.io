@@ -1,14 +1,8 @@
-"""Plot the numerical eclipse spectra in Figure 2a of Zhan & Koll (2026).
+"""Render the homepage spectrum from the vector paths in Zhan & Koll (2026), Fig. 2a.
 
-From https://doi.org/10.5281/zenodo.19388488 use Supplementary_Data/Figure2/
-(wavelength.npy and the six files in best_fits_panel_a/). For the observations use
-Zilinskas et al.'s input_data/Hu+2024_JWST_spectra/EUREKA_NIRCAM+MIRI_spectrum.txt
-and Fig2/55cnce_formodel.txt from Hu et al. (https://doi.org/10.17605/OSF.IO/2S6MD).
-The NIRCam table is pinned to the revision in NIRCAM_SOURCE below.
-
-    python scripts/render_55cnce_spectrum.py Figure2 EUREKA_NIRCAM+MIRI_spectrum.txt 55cnce_formodel.txt
-
-Reference rendering used Python 3.12.13, NumPy 1.26.4 and Matplotlib 3.11.0.
+Extract 55cnce_fig2_review.pdf from https://arxiv.org/src/2606.12116v1 and run
+    python scripts/render_55cnce_spectrum.py /path/to/55cnce_fig2_review.pdf
+Reference rendering used Python 3.12.13, pypdf 6.21.4, NumPy 1.26.4 and Matplotlib 3.11.0.
 """
 
 import argparse
@@ -21,24 +15,16 @@ import matplotlib as mpl
 mpl.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
+from pypdf import PdfReader
 
 
-SOURCE = "https://doi.org/10.5281/zenodo.19388488"
-NIRCAM_SOURCE = ("https://github.com/zmantas/55-cnc-e/blob/de66ab0111142916d5695f4d1e1d6134d3b7cd91/"
-                 "input_data/Hu%2B2024_JWST_spectra/EUREKA_NIRCAM%2BMIRI_spectrum.txt")
-MIRI_SOURCE = "https://doi.org/10.17605/OSF.IO/2S6MD"
+SOURCE = "https://arxiv.org/src/2606.12116v1"
+SOURCE_HASH = "3e82808e5bb8254ada99215f320c7dfb1e2b57e4eb0eeb92a4b72540617682e5"
 OUTPUT = Path(__file__).resolve().parents[1] / "assets/research-figures/55cnce-spectrum.svg"
-WAVELENGTH_HASH = "3c545376d3f454f93ec9f3bb825d7cb255d7eb10d8ec77e65281d0007acc07d1"
-NIRCAM_HASH = "aa2a60c63cdd3dd6af284084a129832f10b8bbbf52bbb02fc4491df054533c54"
-MIRI_HASH = "98452051f80902dd1db2e48c7efdbad061efe652dec0bf1c9d9e1b7113673718"
-MODELS = (
-    ("Pure CO₂", "co2", "55cnce_1e7pa_1e0co2", "dc6295e3b2db80a495761998abfec7e5cb6b5e5915c64488694746852d27919e"),
-    ("CO₂–CO", "co2-co", "55cnce_1e7pa_1e-2co2_co", "672f4c3d239f9d8506172e150c52ead917f17f8bc09ad86c60fb03623ae8bf05"),
-    ("CO₂–N₂", "co2-n2", "55cnce_1e7pa_1e-1co2_n2", "84c30a75c2d84ae63d742259c330a46a9654d37bff4d47a772327309ee372457"),
-    ("Pure CO", "co", "55cnce_1e7pa_1e0co", "fc53cd0ec4968dc474a605ec15f4a7103f2c98b81e5f7357a86730ae195df25f"),
-    ("Pure H₂O", "h2o", "55cnce_1e6pa_1e0h2o", "7312500ea241d6ef44294834613e86ced68f009dde8b1b02780df7e24f8f8644"),
-    ("Blackbody (1712 K)", "blackbody", "blackbody_best_fit", "adceecb1a0793b74a766c9c3b434a18c33408321858424680b86d6de17dc05db"),
-)
+# Figure 2a's clipping rectangle in PDF points. Its linear axes run from
+# 3.5 to 12 micrometers and 0 to 180 ppm. PDF y increases upwards.
+PANEL = (63.85625, 491.115625, 669.6, 387.2)
+MODELS = ("Pure CO₂", "CO₂–CO", "CO₂–N₂", "Pure CO", "Pure H₂O", "Blackbody (1712 K)")
 # Corresponding light- and dark-paper inks. The model order follows the paper.
 PALETTE = {
     "co2": ("#237953", "#75d2a7"), "co2-co": ("#bf3256", "#ff829b"),
@@ -49,42 +35,53 @@ PALETTE = {
 }
 
 
-def checked_input(path, expected_hash):
-    # The archive's scalar dictionaries use pickle. Verify the exact published
-    # bytes before NumPy opens them, including when the input is supplied locally.
-    raw = path.read_bytes()
-    if hashlib.sha256(raw).hexdigest() != expected_hash:
-        raise ValueError(f"Input differs from the published dataset: {path.name}")
-    return io.BytesIO(raw)
+def data_layers(source):
+    if hashlib.sha256(source.read_bytes()).hexdigest() != SOURCE_HASH:
+        raise ValueError("Expected the figure PDF from arXiv:2606.12116v1")
+    # Only the plotted artists use the panel's clipping rectangle. The axes,
+    # legend, and fit-statistic tables are painted outside these graphics states.
+    layers, stack = [], []
+    active = None
+    for operands, op in PdfReader(source).pages[0].get_contents().operations:
+        if op == b"q":
+            stack.append(active)
+        elif op == b"Q":
+            active = stack.pop()
+        elif op == b"re" and tuple(map(float, operands)) == PANEL:
+            active = []
+            layers.append(active)
+        if active is not None:
+            active.append((op, operands))
+    if len(layers) != 18:
+        raise ValueError("Unexpected Figure 2a artist layout")
+    return layers
 
 
-def observations(nircam_path, miri_path):
-    # Both releases give wavelengths in µm and eclipse depths and errors in ppm.
-    eureka = np.loadtxt(checked_input(nircam_path, NIRCAM_HASH), skiprows=1)
-    nircam = eureka[eureka[:, 0] < 5]
-    hu_lines = checked_input(miri_path, MIRI_HASH).read().decode("ascii").splitlines()
-    miri = np.loadtxt(hu_lines[hu_lines.index("MIRI") + 1:])
-    for table, count in ((nircam, 30), (miri, 9)):
-        if (table.shape != (count, 6) or not np.isfinite(table).all()
-                or np.any(np.diff(table[:, 0]) <= 0) or np.any(table[:, [1, 2, 4, 5]] <= 0)):
-            raise ValueError("Invalid wavelength, eclipse depth or uncertainty in observation table")
-    # The NIRCam depths are relative. Figure 2a places their unweighted mean at 62 ppm.
-    nircam[:, 3] += 62 - nircam[:, 3].mean()
-    return nircam, miri
+def axis_values(points):
+    return (np.asarray(points, dtype=float) - PANEL[:2]) * (np.array([8.5, 180]) / PANEL[2:]) + [3.5, 0]
 
 
-def render(model_dir, nircam_path, miri_path, output):
-    wave = np.load(checked_input(model_dir / "wavelength.npy", WAVELENGTH_HASH), allow_pickle=False)
-    if wave.ndim != 1 or not np.isfinite(wave).all() or not np.all(np.diff(wave) > 0):
-        raise ValueError("Expected a finite, increasing wavelength grid in micrometers")
-    left, right = np.searchsorted(wave, (3.5, 12))
-    if left == 0 or right == len(wave):
-        raise ValueError("The model wavelengths do not bracket the plotted range")
-    visible = slice(left - 1, right + 1)
-    nircam, miri = observations(nircam_path, miri_path)
-    miri_bins = [(wave >= center - low) & (wave <= center + high) for center, low, high in miri[:, :3]]
-    if not all(mask.any() for mask in miri_bins):
-        raise ValueError("A MIRI bin contains no model wavelengths")
+def vertices(layer, operators):
+    return axis_values([v for op, v in layer if op in operators])
+
+
+def markers(layer):
+    # Matplotlib places each marker with a translation from the previous marker.
+    matrices = np.array([v for op, v in layer if op == b"cm"], dtype=float)
+    if not np.all(matrices[:, :4] == [1, 0, 0, 1]):
+        raise ValueError("Expected translations for the model and observation markers")
+    return axis_values(np.cumsum(matrices[:, 4:], axis=0))
+
+
+def error_extent(layer, centers, axis):
+    start, end = (vertices(layer, [op]) for op in (b"m", b"l"))
+    np.testing.assert_allclose(start[:, 1-axis], centers[:, 1-axis], atol=1e-6)
+    np.testing.assert_allclose(end[:, 1-axis], centers[:, 1-axis], atol=1e-6)
+    return np.array([centers[:, axis] - start[:, axis], end[:, axis] - centers[:, axis]])
+
+
+def render(source, output):
+    layers = data_layers(source)
     ink, paper = PALETTE["ink"][0], PALETTE["paper"][0]
     mpl.rcParams.update({"font.family": "sans-serif", "font.weight": "bold", "svg.fonttype": "none",
                          "svg.hashsalt": "55cnce-figure-2a", "path.simplify": False,
@@ -94,29 +91,21 @@ def render(model_dir, nircam_path, miri_path, output):
     fig.subplots_adjust(left=0.125, bottom=0.35, right=0.974, top=0.967)
     ax.set_facecolor(paper)
     handles = []
-    for label, key, case, digest in MODELS:
-        source = checked_input(model_dir / "best_fits_panel_a" / f"{case}.npy", digest)
-        depth = np.load(source, allow_pickle=True).item()["spectra"]
-        if depth.shape != wave.shape or not np.isfinite(depth).all():
-            raise ValueError(f"Invalid eclipse-depth array in {case}")
+    for i, (label, key) in enumerate(zip(MODELS, ("co2", "co2-co", "co2-n2", "co", "h2o", "blackbody"))):
+        line, bins = vertices(layers[6+i], [b"m", b"l"]), markers(layers[i])
         color = PALETTE[key][0]
-        handle, = ax.plot(wave[visible], depth[visible], color=color, lw=1.85, label=label,
-                          solid_capstyle="round")
-        # The panel's colored points are the mean model samples in each MIRI bin.
-        binned = [depth[mask].mean() for mask in miri_bins]
-        ax.plot(miri[:, 0], binned, linestyle="none", marker="o", markersize=4.6,
-                color=color, markeredgewidth=0)
+        handle, = ax.plot(*line.T, color=color, lw=1.85, label=label, solid_capstyle="round")
+        ax.plot(*bins.T, linestyle="none", marker="o", markersize=4.6, color=color, markeredgewidth=0)
         handles.append(handle)
 
     instruments = []
-    for label, table, color, size, width in (
-        ("JWST NIRCam (62 ppm offset)", nircam, PALETTE["nircam"][0], 3.3, 1.35),
-        ("JWST MIRI", miri, ink, 5.5, 1.85),
-    ):
-        # Panel a uses the tabulated lower 1σ error for both arms of each error bar.
-        instruments.append(ax.errorbar(table[:, 0], table[:, 3], xerr=table[:, 1:3].T,
-                                       yerr=table[:, 4], fmt="o", markersize=size, elinewidth=width,
-                                       markeredgewidth=0, color=color, label=label, zorder=4))
+    for i, (label, color, size, width) in enumerate((("JWST NIRCam (62 ppm offset)", PALETTE["nircam"][0], 3.3, 1.35),
+                                                       ("JWST MIRI", ink, 5.5, 1.85))):
+        points = markers(layers[16+i])
+        xerr = error_extent(layers[12+2*i], points, 0)
+        yerr = error_extent(layers[13+2*i], points, 1)
+        instruments.append(ax.errorbar(*points.T, xerr=xerr, yerr=yerr, fmt="o", markersize=size,
+                                       elinewidth=width, markeredgewidth=0, color=color, label=label, zorder=4))
 
     ax.set(xlim=(3.5, 12), ylim=(0, 180), xticks=range(4, 13), yticks=range(0, 181, 20))
     ax.set_xlabel("Wavelength (µm)", fontsize=15, fontweight="bold", labelpad=3)
@@ -133,10 +122,8 @@ def render(model_dir, nircam_path, miri_path, output):
     buffer = io.StringIO()
     fig.savefig(buffer, format="svg", metadata={"Date": None, "Title": "55 Cancri e eclipse spectrum",
                 "Creator": "scripts/render_55cnce_spectrum.py", "Source": SOURCE,
-                "Description": "Five Isca/SOCRATES eclipse spectra and the 1712 K blackbody reference "
-                               "from the Figure2 numerical archive of Zhan & Koll (2026). "
-                               f"The JWST measurements are from Hu et al. (2024), {MIRI_SOURCE}. "
-                               f"The NIRCam reduction is from Zilinskas et al. (2025), {NIRCAM_SOURCE}."})
+                "Description": f"Figure 2a of Zhan & Koll (2026). Input PDF SHA-256 {SOURCE_HASH}. "
+                               "Five model atmospheres and a 1712 K blackbody compared with JWST eclipse depths."})
     plt.close(fig)
     # Fit the browser viewport when opened directly and inherit the site's color
     # scheme when the figure is displayed inside the highlight.
@@ -155,9 +142,7 @@ def render(model_dir, nircam_path, miri_path, output):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("model_dir", type=Path, help="Supplementary_Data/Figure2 from Zenodo")
-    parser.add_argument("nircam", type=Path, help="EUREKA_NIRCAM+MIRI_spectrum.txt")
-    parser.add_argument("miri", type=Path, help="Hu et al. Fig2/55cnce_formodel.txt")
+    parser.add_argument("source", type=Path)
     parser.add_argument("--output", type=Path, default=OUTPUT)
     args = parser.parse_args()
-    render(args.model_dir, args.nircam, args.miri, args.output)
+    render(args.source, args.output)
