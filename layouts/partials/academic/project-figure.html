@@ -2,13 +2,13 @@
 <figure class="academic-figure atmo-project">
   {{ partial "academic/atmosphere-explorer.html" (dict "standalone" true) }}
 </figure>
-{{- else if .highlightFigure -}}
-{{- $spectrum := resources.Get (printf "research-figures/%s" .highlightFigure) | fingerprint -}}
+{{- else if .project.spectrum -}}
+{{- $spectrum := resources.Get (printf "research-figures/%s" .project.spectrum) | fingerprint -}}
 <figure class="academic-figure academic-figure--spectrum">
   <a href="{{ $spectrum.RelPermalink }}" aria-label="Open the full-size spectrum of {{ .project.index_title }}">
     <img src="{{ $spectrum.RelPermalink }}" width="720" height="495" alt="{{ .project.alt }}" loading="lazy" decoding="async">
   </a>
-  <figcaption>{{ .project.caption }}</figcaption>
+  <figcaption>{{ .project.caption }} <a href="{{ .project.figure_data }}">GCM spectra</a></figcaption>
 </figure>
 {{- else -}}
 {{- $original := resources.Get (printf "science/%s" .project.figure) -}}

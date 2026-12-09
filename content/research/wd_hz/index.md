@@ -17,7 +17,7 @@ date: "2024-08-20T00:00:00Z"
 # 图片设置 (关键)
 # 建议在这个文件夹里放一张 featured.png
 image:
-  caption: Bat Rotation Regimes
+  caption: The bat rotation regime
   focal_point: Smart
   preview_only: true
 
@@ -49,13 +49,13 @@ Due to the small size, white dwarfs offer a unique opportunity to search nearby 
 
 I used the ExoCAM global climate model to investigate how atmospheric circulation sets the inner edge of the habitable zone around white dwarfs. [ExoCAM](https://github.com/storyofthewolf/ExoCAM)
 
-Earlier simulations of synchronously rotating planets suggested that the habitable zone narrows as rotation speeds up. In my simulations, that trend reversed near a rotation period of one day. In the <span style="color: #AD4344; font-weight: bold;">“bat rotation” regime</span>, the zonal-mean equatorial flow becomes westward, and the hottest surface regions shift toward the midlatitudes.
+In our simulations, planets with rotation periods shorter than about one day entered the <span style="color: #AD4344; font-weight: bold;">“bat rotation” regime</span>. The highest surface temperatures shifted into two midlatitude bands. Near the equator, the zonal mean zonal wind was westward in the mass-weighted vertical average. In the 0.5-day simulation, weak eastward winds persisted near the surface.
 
 {{< white-dwarf-globe >}}
 
 In our simulations, increased dayside cloud cover lets planets remain temperate under stronger stellar irradiation. The modeled upper atmosphere is also dry enough to suppress the moist greenhouse in most cases. Combining our simulated inner edge with a published 1D outer edge gave a habitable zone about 50% wider in incident stellar flux than earlier 1D estimates.
 
-{{< figure src="/images/RGHL.png" caption="Estimated runaway greenhouse limit at the inner edge of the white dwarf habitable zone. The axes show incident stellar flux relative to Earth’s and stellar effective temperature. The bat symbols and open circle mark the circulation regimes near the modeled inner edge. The other curves show earlier estimates." width="95%" >}}
+{{< figure src="/images/RGHL.png" caption="Estimated runaway greenhouse limit at the inner edge of the white dwarf habitable zone. The bat symbols and open circle mark our simulated bat and rapid rotators. The other curves show earlier estimates. [Figure 6 of Zhan, Koll & Ding (2024)](https://doi.org/10.3847/1538-4357/ad54c1)" width="95%" >}}
 
 We used shallow-water theory to explain the transition qualitatively and predicted distinct thermal phase curves that JWST could test. [Journal article](https://doi.org/10.3847/1538-4357/ad54c1)
 

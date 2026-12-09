@@ -1,0 +1,3 @@
+{{- range where (site.GetPage "/research").Params.projects "page" .Page.Path -}}
+  {{ partial "academic/project-figure.html" (dict "project" .) }}
+{{- end -}}

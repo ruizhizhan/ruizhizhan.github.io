@@ -1,10 +1,10 @@
 {
   "command": "python scripts/render_atmospheres.py --inputs <extracted-model-directory>",
-  "git_revision": "ca7b830286fd62c03d9bbbbd5881151c13606fd5",
+  "git_revision": "7e9ee57fc5c90fbb837efd50e52a31dfab759ef3",
   "source_sha256": {
     "render_atmospheres.py": "d80d69de7d333f2e6fe9f0157d1dd295f414255dc8bbc8002fbeaee84dbfa516",
     "atmosphere_globe.py": "00258b6f3dff81d8d1becfdb283b449fa7463dda2fa9f399bd46b22a8d574aeb",
-    "atmospheres.json": "59e4487320d28f0b9b1cb9a5a9ebf68f861715caaf60f719dbddd3cc75ef0d61"
+    "atmospheres.json": "5e5a8eb0c3f3284b520077fbb57aba8837b7908a54edf54379a17793d0afe094"
   },
   "software": {
     "numpy": "1.26.4",

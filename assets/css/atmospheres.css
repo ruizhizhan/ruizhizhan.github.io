@@ -263,6 +263,8 @@
   min-height: 2.96em;
 }
 
+.atmo .atmo__caption a { display: inline; text-decoration: underline; }
+
 .atmo__actions {
   gap: 0.4rem;
   flex-wrap: wrap;

@@ -23,10 +23,10 @@ params:
       summary: I developed high-temperature opacities for a 3D general circulation model of 55 Cancri e. Among the cloud-free scenarios we tested, the JWST spectra favored atmospheres with surface pressures of at least 10 bar and CO₂ volume mixing ratios of at least 1%.
       detail: The model accounts for day–night heat transport and wavelength-dependent radiative transfer. The simulated atmospheric dynamics produced less secondary-eclipse variability than observed. This raises questions about what drives the variability and how the planet could sustain a thick atmosphere.
       page: /research/55cnce
-      figure: GCMfit.png
-      highlight_figure: 55cnce-spectrum.svg
+      spectrum: 55cnce-spectrum.svg
+      figure_data: https://doi.org/10.5281/zenodo.19388488
       alt: Model thermal emission spectra of 55 Cancri e plotted against JWST eclipse measurements.
-      caption: Simulated thermal emission from 55 Cancri e compared with JWST observations.
+      caption: The colored curves show the best-fit GCM spectra for five atmospheric compositions. The gray curve is a 1712 K blackbody. Points with error bars show the JWST eclipse depths.
       links:
         - name: Journal article
           url: https://doi.org/10.3847/1538-4357/ae8198
@@ -36,7 +36,7 @@ params:
       index_title: White dwarf habitable zone
       anchor: wd-extension
       theme: Climate and habitability
-      summary: I identified a circulation regime for rapidly and synchronously rotating planets around white dwarfs. In this “bat rotation” regime, the mean equatorial flow becomes westward and the warmest surface regions shift toward the midlatitudes.
+      summary: I identified a circulation regime for rapidly and synchronously rotating planets around white dwarfs. In this “bat rotation” regime, the atmosphere exhibits mean equatorial subrotation and the highest surface temperatures occur in the midlatitudes.
       detail: Greater dayside cloud cover and a drier stratosphere allow temperate climates at higher levels of stellar irradiation in our simulations. We used shallow-water theory to explain the transition and predicted distinct thermal phase curves.
       page: /research/wd_hz
       visual: white-dwarf-globe

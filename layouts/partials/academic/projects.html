@@ -3,7 +3,7 @@
     <div class="academic-project-copy">
       <p class="academic-label">{{ .theme }}</p>
       <h3 id="{{ .anchor }}-title">{{ .title }}</h3>
-      {{ if $.plates }}{{ partial "academic/project-figure.html" (dict "project" . "highlightFigure" .highlight_figure "sizes" "(min-width: 1200px) 730px, (min-width: 850px) 62vw, 92vw") }}{{ end }}
+      {{ if $.plates }}{{ partial "academic/project-figure.html" (dict "project" . "sizes" "(min-width: 1200px) 730px, (min-width: 850px) 62vw, 92vw") }}{{ end }}
       <p>{{ .summary }}</p>
       {{ if $.expanded }}<p>{{ .detail }}</p>{{ end }}
       <ul class="academic-link-list" aria-label="Project links">

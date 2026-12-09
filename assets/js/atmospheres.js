@@ -103,7 +103,7 @@ function setup(panel) {
         if (cloud && visible() && moving && !reduced.matches) {
           globe.setCloud(cloud);
           panel.classList.add('is-cloudy');
-          get('field').textContent = 'Modeled cloud cover';
+          get('field').textContent = 'Total cloud fraction';
           cloudTimer = setTimeout(endCloud, 1100);
         }
       } catch {
@@ -142,13 +142,13 @@ function setup(panel) {
     panel.querySelector('.atmo__frame').classList.toggle('is-section', section);
     if (!keepGlobe) panel.querySelector('[data-star-label]').textContent = 'Substellar point';
     get('star').hidden = section;
-    get('field').textContent = keepGlobe ? 'Loading model…' : section ? 'Zonal-mean eastward wind' : data.field;
+    get('field').textContent = keepGlobe ? 'Loading model…' : section ? 'Zonal mean zonal wind' : data.field;
     get('legend-label').textContent = section ? 'Westward ↔ Eastward' : data.winds;
     get('min').textContent = section ? `−${data.windMax}` : data.min;
     get('max').textContent = section ? `+${data.windMax} ${data.windUnit}` : `${data.max} K`;
     get('gradient').style.background = `linear-gradient(90deg, ${section ? panel.dataset.windColors : data.colors})`;
     if (!keepGlobe) get('caption').textContent = section ? scene.insideCaption : scene.globeCaption;
-    still.alt = `${data.name}, ${selected.textContent} rotation. ${section ? 'Latitude–pressure section of the mean eastward wind.' : data.field + ' and horizontal winds.'}`;
+    still.alt = `${data.name}, ${selected.textContent} rotation. ${section ? 'Latitude–pressure section of the zonal mean zonal wind.' : data.field + ' and horizontal winds.'}`;
     still.src = section ? scene.section : scene.poster;
     refreshVisibility();
   }
@@ -184,6 +184,8 @@ function setup(panel) {
   });
   for (const b of families) b.addEventListener('click', () => {
     if (b.dataset.family === group.dataset.periods) return;
+    // Switch to the new family's poster and attribution together while its globe loads.
+    showGlobe(false);
     group = groups.find((g) => g.dataset.periods === b.dataset.family);
     selected = group.querySelector('[data-case]');
     display();

@@ -21,7 +21,7 @@
   {{ end }}
   <div class="atmo__frame">
     <img data-atmo-image width="864" height="544" decoding="async" loading="lazy"
-         {{ if .standalone }}src="{{ $poster.RelPermalink }}"{{ end }} alt="Surface temperature and near-surface winds on the half-day ocean world, with warm bands in both midlatitudes.">
+         {{ if .standalone }}src="{{ $poster.RelPermalink }}"{{ end }} alt="Surface temperature and near-surface winds on the 0.5-day bat rotator. The warmest surface regions lie in two midlatitude bands.">
     <div class="atmo__sphere" data-atmo-sphere hidden tabindex="0" role="group" aria-label="Atmosphere globe. Drag or use the arrow keys to turn.">
       <canvas data-surface aria-hidden="true" width="1" height="1"></canvas><canvas data-winds aria-hidden="true" width="1" height="1"></canvas>
       <i class="atmo__substellar" data-substellar aria-hidden="true" hidden></i>
@@ -56,7 +56,11 @@
       {{ end }}
     </div>
   {{ end }}
-  <p class="atmo__caption" data-atmo-caption>{{ $initial.globe }}</p>
+  <p class="atmo__caption"><span data-atmo-caption>{{ $initial.globe }}</span>
+    {{ range $key := $families }}{{ $family := index site.Data.atmospheres $key }}
+      <a data-sources="{{ $key }}" {{ if ne $key "rocky" }}hidden{{ end }} href="{{ $family.dataset }}">{{ $family.source }}</a>
+    {{ end }}
+  </p>
   <div class="atmo__actions" data-atmo-actions hidden>
     <button type="button" data-atmo-sequence>Pause sequence</button>
     <button type="button" data-atmo-inside aria-pressed="false">Look inside</button>
@@ -69,13 +73,13 @@
   {{ end }}
   <details class="atmo__sources">
     <summary>Model and sources</summary>
-    <p>Each period represents a separate synchronously rotating model. The circle marks the point directly beneath the star. The dashed curve separates day from night. Wind streaks follow the time-averaged flow.</p>
+    <p>Each period represents a separate synchronously rotating model. The circle marks the substellar point, and the dashed curve separates day from night. The moving streaks follow the horizontal wind field.</p>
     {{ range $key := $families }}
       {{ $family := index site.Data.atmospheres $key }}
       <div data-sources="{{ $key }}" {{ if ne $key "rocky" }}hidden{{ end }}>
         <p>{{ $family.model }}</p>
         {{ if eq $key "rocky" }}
-          <p>The globe shows ocean surface temperature and winds from the lowest atmospheric level. The cloud view shows the modeled total cloud fraction. At 20, 10 and 1.96 days the models illustrate the slow, Rhines and rapid rotation regimes. <a href="https://doi.org/10.3847/1538-4357/aa9f1f">Haqq-Misra et al. (2018)</a></p>
+          <p>The ExoCAM fields are averaged over model years 26–35. Colors show surface temperature, and arrows show winds at the lowest atmospheric model level. The cloud view shows total cloud fraction. The 20-, 10- and 1.96-day cases correspond to the slow, Rhines and rapid rotators of <a href="https://doi.org/10.3847/1538-4357/aa9f1f">Haqq-Misra et al. (2018)</a>.</p>
         {{ else }}
           <p>The globe and the dashed horizontal line in the section sample 115.42 mbar. Jet width is the latitude span over which the mean wind exceeds half its equatorial value. Day–night heating excites planetary waves that can maintain an eastward jet. <a href="https://doi.org/10.1088/0004-637X/738/1/71">Showman &amp; Polvani (2011)</a></p>
         {{ end }}
